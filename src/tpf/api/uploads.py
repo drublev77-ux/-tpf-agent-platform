@@ -5,6 +5,7 @@ Anyone can open the order form, so the limits here are what stands between the f
 from __future__ import annotations
 
 import hmac
+import logging
 import math
 import secrets
 from typing import Any
@@ -13,6 +14,7 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
 router = APIRouter(include_in_schema=False)
+log = logging.getLogger(__name__)
 
 MAX_SIZE = 50 * 1024 * 1024          # one video
 MAX_PHOTO_SIZE = 10 * 1024 * 1024    # one photo
@@ -79,6 +81,23 @@ async def put_chunk(upload_id: int, n: int, request: Request, x_upload_token: st
     await pool.execute("UPDATE video_uploads SET received = $2, status = $3 WHERE id = $1 AND status = 'uploading'",
                        upload_id, received, "complete" if done else "uploading")
     return {"received": received, "complete": done}
+
+
+class ClientNote(BaseModel):
+    stage: str = Field(max_length=40)
+    error: str = Field(default="", max_length=300)
+    ua: str = Field(default="", max_length=300)
+    file_type: str = Field(default="", max_length=80)
+    file_ext: str = Field(default="", max_length=12)
+    file_size: int = 0
+
+
+@router.post("/uploads/client-note", status_code=204)
+async def client_note(note: ClientNote) -> None:
+    """What went wrong with a file in a visitor's browser, written to the log. It carries no name, address
+    or file content: only the step, the error, the browser and the file's type, extension and size."""
+    log.warning("upload form: stage=%s error=%r type=%r ext=%r size=%d ua=%r",
+                note.stage, note.error, note.file_type, note.file_ext, note.file_size, note.ua)
 
 
 async def claim(pool: Any, upload_id: int, token: str) -> bool:
