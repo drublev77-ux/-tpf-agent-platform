@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="nl"><head>
-<meta name="tpf-source" content="a3d7762ba134842e">
+<meta name="tpf-source" content="a207e74ae63c3292">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Websites, webapps en Telegram‑bots laten maken — TPF Technology</title>
@@ -916,7 +916,9 @@ function preparePhoto(file) {
   var plain = PLAIN_PHOTO.test(file.name) && file.size <= 10 * 1024 * 1024;
   if (file.size > 50 * 1024 * 1024) return Promise.reject(new Error('big'));
   if (plain && file.size <= 2 * 1024 * 1024) return Promise.resolve(file);
-  return shrinkPhoto(file).then(function (small) { return plain && small.size >= file.size ? file : small; },
+  // a phone that runs out of memory may never call back: after 20 s the form goes on without the redraw
+  var slow = new Promise(function (resolve, reject) { setTimeout(function () { reject(new Error('type')); }, 20000); });
+  return Promise.race([shrinkPhoto(file), slow]).then(function (small) { return plain && small.size >= file.size ? file : small; },
     function (e) { if (plain) return file; throw e; });
 }
 
