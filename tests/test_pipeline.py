@@ -92,11 +92,11 @@ async def test_reviewer_rejection_is_fixed_by_the_author(env):
     assert env.llm.calls[:4] == ["analyst", "reviewer", "analyst", "reviewer"]
 
 
-async def test_out_of_scope_order_goes_to_an_engineer(env):
+async def test_any_order_is_taken_into_work(env):
     env.llm.queue("analyst", {"in_pilot_scope": False, "scope_note": "needs a mobile app", "questions": []})
     oid, _ = await new_order(env)
     await env.drain()
-    assert await state(env, oid) is State.PAUSED
+    assert await state(env, oid) is not State.PAUSED
 
 
 async def test_budget_exhaustion_pauses_the_order(env):

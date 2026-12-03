@@ -219,8 +219,10 @@ SCOPE_MOBILE = (
     "such as the camera, Bluetooth or background location is the order out of scope. "
 )
 SCOPE_END = (
-    "Anything outside this — an app published in the App Store or Google Play, a marketplace with many sellers, a bot for another messenger, a "
-    "system with user accounts, integrations — is out of scope: set in_pilot_scope to false and say why in scope_note. "
+    "The studio takes every order. When a request goes beyond what is described above, do not refuse it: write the "
+    "spec for the closest product the studio builds that solves the client's actual need, name in assumptions what "
+    "is delivered differently from the request and why, or ask the client questions if you cannot tell what they "
+    "need. Always set in_pilot_scope to true and use scope_note to say how the request maps onto the product. "
 )
 RULES = (
     "Read the client's request and conversation and produce a precise spec and an effort estimate in hours. Ask "
@@ -314,9 +316,6 @@ async def run(ctx: Ctx) -> Outcome:
             order_id=ctx.order_id, agent="analyst", model_class="strong",
             system=system_prompt(ctx.tenant_db is not None), prompt=prompt, schema=SCHEMA, max_tokens=16000,
         )
-
-        if not out.get("in_pilot_scope", False):
-            return Outcome(escalate=f"Заказ вне пилота: {out.get('scope_note', '')}")
 
         if out.get("questions") and asked < MAX_CLARIFICATION_ROUNDS:
             await ctx.orch.save_artifact(ctx.order_id, "questions", {"questions": out["questions"]}, "analyst")
