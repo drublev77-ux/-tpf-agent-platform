@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="tpf-source" content="3ce039bafaaee2c1">
+<meta name="tpf-source" content="a3d7762ba134842e">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Websites, web apps and Telegram bots — TPF Technology</title>
@@ -891,18 +891,33 @@ function shrinkPhoto(file) {
   return new Promise(function (resolve, reject) {
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
-      var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, PHOTO_SIDE / Math.max(w, h, 1)), c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
-      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      c.toBlob(function (b) {
-        if (!b) return reject(new Error('type'));
-        resolve(new File([b], (file.name || 'photo').replace(/\.[^.]*$/, '') + '.jpg', { type: 'image/jpeg' }));
-      }, 'image/jpeg', 0.88);
+      try {                                        // an error here must reach the form, or it would wait forever
+        URL.revokeObjectURL(url);
+        var w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h) throw new Error('type');
+        var k = Math.min(1, PHOTO_SIDE / Math.max(w, h)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+        var g = c.getContext('2d'); if (!g) throw new Error('type');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) {
+          if (!b) return reject(new Error('type'));
+          resolve(new File([b], (file.name || 'photo').replace(/\.[^.]*$/, '') + '.jpg', { type: 'image/jpeg' }));
+        }, 'image/jpeg', 0.92);
+      } catch (e) { reject(e); }
     };
     img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('type')); };
     img.src = url;
   });
+}
+// A JPG, PNG or WebP the server takes as it is goes up unchanged when it is small, or when redrawing it
+// fails or does not make it smaller; anything else must be redrawn.
+var PLAIN_PHOTO = /\.(jpe?g|png|webp)$/i;
+function preparePhoto(file) {
+  var plain = PLAIN_PHOTO.test(file.name) && file.size <= 10 * 1024 * 1024;
+  if (file.size > 50 * 1024 * 1024) return Promise.reject(new Error('big'));
+  if (plain && file.size <= 2 * 1024 * 1024) return Promise.resolve(file);
+  return shrinkPhoto(file).then(function (small) { return plain && small.size >= file.size ? file : small; },
+    function (e) { if (plain) return file; throw e; });
 }
 
 document.getElementById('form').addEventListener('submit', function (ev) {
@@ -939,7 +954,7 @@ document.getElementById('form').addEventListener('submit', function (ev) {
         return next();
       });
   }
-  (photo ? shrinkPhoto(file) : Promise.resolve(file)).then(function (ready) {
+  (photo ? preparePhoto(file) : Promise.resolve(file)).then(function (ready) {
     file = ready;
     if (photo && file.size > 10 * 1024 * 1024) throw new Error('big');
     return upload();
