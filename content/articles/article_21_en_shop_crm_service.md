@@ -34,7 +34,7 @@ We do not connect banks directly, government systems, software installed on your
 
 ## What is included in the price
 
-Integration is part of building a shop end to end (from €1,700): the catalogue, cart, payments and the CRM link are built as one system, not bolted on later. If your shop already runs, we connect the CRM link to it — the scope and price are fixed in a free estimate before any payment.
+Integration is part of building a shop end to end: the catalogue, cart, payments and the CRM link are built as one system, not bolted on later. If your shop already runs, we connect the CRM link to it — the scope and price are fixed in a free estimate before any payment.
 
 Payment is 50/50: half upfront, half after you have tested the connection on the demo. Source code and all rights stay with you: you are not tied to us technically or legally.
 

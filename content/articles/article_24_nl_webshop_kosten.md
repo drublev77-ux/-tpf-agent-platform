@@ -59,7 +59,7 @@ De keuze voor maatwerk is de juiste stap in de volgende situaties:
 
 ## 4. Webshop laten maken kosten: wat zit er in een maatwerk-webshop?
 
-Wanneer u de **webshop laten maken kosten** bekijkt, is transparantie vooraf essentieel. Bij **TPF Technology** bouwen we moderne webshops met een helder tarief **vanaf €2.150** (inclusief btw-vrij in euro's). Onze ontwikkeltrajecten worden uitgevoerd door een team van AI-agents onder supervisie van engineers — van aanvraag tot livegang.
+Wanneer u de **webshop laten maken kosten** bekijkt, is transparantie vooraf essentieel. Bij **TPF Technology** bouwen we moderne webshops tegen een vaste prijs uit een gratis offerte, vóór betaling. Onze ontwikkeltrajecten worden uitgevoerd door een team van AI-agents onder supervisie van engineers — van aanvraag tot livegang.
 
 Een maatwerk webshop uit onze studio omvat standaard:
 
@@ -128,7 +128,7 @@ Wilt u precies weten wat uw webshop gaat kosten? Vraag vandaag nog een vrijblijv
   Webshop laten maken in 2026? Vergelijk kosten, opties en doorlooptijd van SaaS, CMS en maatwerk. Ontvang een gratis specificatie binnen 1 uur!
 
 * **Variant 2 (154 tekens):**
-  Wat kost een webshop laten maken? Ontdek alle kosten, voordelen van maatwerk vanaf €2.150 en tips voor de juiste keuze. Vraag direct een offerte aan!
+  Wat kost een webshop laten maken? Ontdek alle kosten, voordelen van maatwerk en tips voor de juiste keuze. Vraag direct een gratis offerte aan!
 
 * **Variant 3 (149 tekens):**
   Wilt u een professionele webshop laten maken kostenbesparend en snel? Lees alles over opties, PWA, API-koppelingen en ontvang binnen 1 uur uw offerte.

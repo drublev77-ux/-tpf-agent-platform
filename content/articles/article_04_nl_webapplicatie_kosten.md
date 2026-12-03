@@ -8,7 +8,7 @@ Waarom zijn softwareprijzen zo onduidelijk? Welke prijsklasse past bij uw specif
 
 ## Waarom prijzen bij softwarebureaus vaak onduidelijk zijn
 
-Wanneer u offertes opvraagt voor softwareontwikkeling, valt het gebrek aan prijstransparantie direct op. Veel traditionele softwarebureaus werken op basis van uurtarieven (vaak tussen €80 en €150 per uur) of nacalculatie. Dit brengt voor de opdrachtgever grote risico's met zich mee:
+Wanneer u offertes opvraagt voor softwareontwikkeling, valt het gebrek aan prijstransparantie direct op. Veel traditionele softwarebureaus werken op basis van hoge uurtarieven of nacalculatie. Dit brengt voor de opdrachtgever grote risico's met zich mee:
 
 1. **Onvoorspelbare budgetten ('scope creep'):** Naarmate een project vordert, ontstaan nieuwe inzichten of misverstanden, waardoor de urensteller blijft lopen.
 2. **Geen gratis specificatie vooraf:** Veel ontwikkelaars starten zonder kosteloze gedetailleerde specificatie, waardoor achteraf onenigheid ontstaat over wat wel of niet is inbegrepen.
@@ -18,31 +18,31 @@ Voor het MKB is deze werkwijze verre van ideaal. U wilt immers vooraf exact wete
 
 ---
 
-## De 4 prijsklassen: Wat kost een webapplicatie laten maken?
+## De 4 soorten oplossingen: wat bepaalt de prijs van een webapplicatie?
 
-De kosten van softwareontwikkeling hangen direct samen met het type oplossing, de gewenste functionaliteiten en het aantal gebruikersrollen. TPF Technology hanteert hiervoor transparante instaptarieven:
+De kosten van softwareontwikkeling hangen direct samen met het type oplossing, de gewenste functionaliteiten en het aantal gebruikersrollen. TPF Technology maakt voor elk project een vaste offerte — gratis en vóór betaling:
 
-### 1. Landingspagina (vanaf €700)
+### 1. Landingspagina
 Een doelgerichte pagina ontworpen om bezoekers te converteren naar leads. Ideaal voor het presenteren van één specifiek product of een tijdelijke actie.
 * **Kenmerken:** Strak design, duidelijke call-to-action en snelle mobiele weergave.
 
-### 2. Website (vanaf €880)
+### 2. Website
 Een complete bedrijfswebsite met meerdere pagina's waarin uw dienstverlening, bedrijfsinformatie en contactmogelijkheden professioneel worden gepresenteerd.
 * **Kenmerken:** Informatieve structuur, contactformulieren en SEO-geoptimaliseerde opbouw.
 
-### 3. Webapplicatie met beheeromgeving (vanaf €1.700)
+### 3. Webapplicatie met beheeromgeving
 Een maatwerk webtool uitgerust met een centrale beheermodule (dashboard). Hiermee beheert u interne data, stroomlijnt u werkprocessen of voert u specifieke bedrijfstaken uit.
 * **Kenmerken:** Beheerdersdashboard, gegevensinvoer, overzichtelijke rapportages en maatwerk werkstromen.
 
-### 4. Applicatie met gebruikersaccounts en rollen (vanaf €2.500)
+### 4. Applicatie met gebruikersaccounts en rollen
 Een geavanceerd softwareplatform waarin verschillende typen gebruikers (zoals klanten, medewerkers en beheerders) inloggen en specifieke rechten en rollen toegewezen krijgen.
 * **Kenmerken:** Inlogsysteem, geconditioneerde toegangsniveaus, uitgebreid databeheer en geavanceerde beveiliging.
 
 ### Aanvullende digitale oplossingen
 Naast websites en webapplicaties kunnen MKB-bedrijven kiezen voor specifieke verkoop- of communicatiekanalen:
-* **Webshop (vanaf €1.700):** Een complete online winkel met productbeheer, winkelmandje en gekoppelde betalingen.
-* **Eenvoudige Telegram-bot (vanaf €480):** Een geautomatiseerde bot om snelle klantvragen via Telegram af te handelen.
-* **Boekingsbot met webbeheer (vanaf €1.200):** Een bot waarmee klanten direct afspraken of reserveringen maken, gekoppeld aan een overzichtelijk webbeheer.
+* **Webshop:** Een complete online winkel met productbeheer, winkelmandje en gekoppelde betalingen.
+* **Eenvoudige Telegram-bot:** Een geautomatiseerde bot om snelle klantvragen via Telegram af te handelen.
+* **Boekingsbot met webbeheer:** Een bot waarmee klanten direct afspraken of reserveringen maken, gekoppeld aan een overzichtelijk webbeheer.
 
 ---
 
@@ -63,7 +63,7 @@ Applicaties moeten vaak communiceren met externe systemen.
 Een logische gebruikersinterface (UI) en prettige gebruikerservaring (UX) zorgen dat gebruikers snel en foutloos met de software werken. Dit verkort de inwerktijd voor uw personeel en verhoogt het gebruiksgemak.
 
 ### 4. Beveiliging en rollenbeheer
-Bij systemen waarin gebruikers inloggen en privacygevoelige data verwerken (zoals applicaties met accounts vanaf €2.500), is hoogwaardige beveiliging essentieel. Het scheiden van toegangsniveaus vereist een zorgvuldige architectuur.
+Bij systemen waarin gebruikers inloggen en privacygevoelige data verwerken (zoals applicaties met accounts), is hoogwaardige beveiliging essentieel. Het scheiden van toegangsniveaus vereist een zorgvuldige architectuur.
 
 ---
 
@@ -74,16 +74,16 @@ Een investering in software is geslaagd als deze meer oplevert dan hij kost. U b
 Bekijk deze twee verduidelijkende rekenvoorbeelden:
 
 > **Illustratief rekenvoorbeeld 1: Interne procesautomatisering**
-> * **Situatie:** Een MKB-bedrijf verwerkt wekelijks handmatig administratieve gegevens. Dit kost een medewerker 5 uur per week tegen een intern tarief van €35 per uur (€175 per week / €9.100 per jaar).
-> * **Oplossing:** Het bedrijf laat een *webapplicatie met beheeromgeving* maken voor €1.700.
-> * **Resultaat:** De applicatie automatiseert de invoer, waardoor de tijdsbesteding daalt naar 1 uur per week (besparing van €140 per week).
-> * **Terugverdientijd:** De investering van €1.700 is binnen **minder dan 13 weken** volledig terugverdiend.
+> * **Situatie:** Een MKB-bedrijf verwerkt wekelijks handmatig administratieve gegevens. Dit kost een medewerker 5 uur per week — ruim 250 uur per jaar.
+> * **Oplossing:** Het bedrijf laat een *webapplicatie met beheeromgeving* maken tegen een vaste prijs uit de offerte.
+> * **Resultaat:** De applicatie automatiseert de invoer, waardoor de tijdsbesteding daalt naar 1 uur per week (besparing van 4 uur per week).
+> * **Terugverdientijd:** Deel de investering door 4 uur × het interne uurtarief: zo ziet u in hoeveel weken de applicatie zichzelf terugverdient.
 
 > **Illustratief rekenvoorbeeld 2: Klantenportaal met autorisaties**
-> * **Situatie:** Een dienstverlener verliest maandelijks veel tijd aan het handmatig versturen van documenten naar klanten. De extra administratiedruk en communicatiefouten kosten €1.000 per maand.
-> * **Oplossing:** De dienstverlener laat een *applicatie met gebruikersaccounts en rollen* maken voor €2.500, waarin klanten zelf documenten inzien.
-> * **Resultaat:** Directe besparing van €1.000 per maand door minder telefoontjes en e-mails.
-> * **Terugverdientijd:** De investering van €2.500 is in **2,5 maand** terugverdiend.
+> * **Situatie:** Een dienstverlener verliest maandelijks veel tijd aan het handmatig versturen van documenten naar klanten. De extra administratiedruk en communicatiefouten kosten elke maand geld.
+> * **Oplossing:** De dienstverlener laat een *applicatie met gebruikersaccounts en rollen* maken, waarin klanten zelf documenten inzien.
+> * **Resultaat:** Die maandelijkse kosten vallen grotendeels weg door minder telefoontjes en e-mails.
+> * **Terugverdientijd:** Deel de vaste prijs uit de offerte door de maandelijkse besparing — vaak is dat een kwestie van maanden.
 
 ---
 
@@ -109,7 +109,7 @@ De broncode en alle intellectuele eigendomsrechten blijven volledig bij de klant
 
 ## Conclusie: Transparant uw webapplicatie laten maken in 2026
 
-De **webapplicatie laten maken kosten** hoeven in 2026 geen onzekere factor te meenemen. Met duidelijke tarieven — van een landingspagina vanaf €700 tot een applicatie met rollen vanaf €2.500 — behoudt u volledige controle over uw budget. Dankzij een snelle terugverdientijd, 50/50 betaling en 100% code-eigendom bouwt u veilig aan uw digitale toekomst.
+De **webapplicatie laten maken kosten** hoeven in 2026 geen onzekere factor te zijn. Met een vaste offerte vóór betaling — van een landingspagina tot een applicatie met rollen — behoudt u volledige controle over uw budget. Dankzij een snelle terugverdientijd, 50/50 betaling en 100% code-eigendom bouwt u veilig aan uw digitale toekomst.
 
 Wilt u direct weten wat uw project kost?
 
@@ -121,7 +121,7 @@ Wilt u direct weten wat uw project kost?
 
 ### Meta Description Varianten (onder 160 tekens)
 * **Variant 1 (143 tekens):** Wat kost een webapplicatie laten maken in 2026? Ontdek alle prijzen, ROI-berekeningen en transparante tarieven voor het MKB bij TPF Technology.
-* **Variant 2 (150 tekens):** Benieuwd naar de kosten van een webapplicatie in 2026? Van €1.700 met beheeromgeving tot €2.500 met accounts. Ontvang gratis een offerte binnen 1 uur!
+* **Variant 2:** Benieuwd naar de kosten van een webapplicatie in 2026? Van beheeromgeving tot accounts en rollen. Ontvang gratis een offerte binnen 1 uur!
 * **Variant 3 (144 tekens):** Webapplicatie laten maken kosten in 2026 helder uitgelegd. Vaste prijzen, 50/50 betaling en 100% broncode-eigendom. Vraag gratis uw offerte aan!
 
 ### URL-slug
