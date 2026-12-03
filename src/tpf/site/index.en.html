@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="tpf-source" content="605e986905bc8ff1">
+<meta name="tpf-source" content="3ce039bafaaee2c1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Websites, web apps and Telegram bots — TPF Technology</title>
@@ -247,7 +247,7 @@ footer div{display:flex;gap:24px}footer a{color:var(--muted)}
 <label><span data-t="f_about">About the project</span><textarea name="about" rows="5" required="" minlength="10" maxlength="15000" data-ph="f_about_ph" placeholder="Briefly describe the task"></textarea></label>
 <div class="field"><span data-t="f_video">Photo or video (optional)</span>
 <!-- the browser's own file button speaks the browser's language, not the page's: ours is labelled by the page -->
-<label class="filepick"><input name="video" id="video" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,video/*,.mp4,.mov,.webm,.m4v,.mkv"><span class="pickbtn" data-t="f_choose">Choose a photo or video</span><span class="pickname" id="video-name" data-t="f_nofile">No file chosen</span></label>
+<label class="filepick"><input name="video" id="video" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif,video/*,.mp4,.mov,.webm,.m4v,.mkv"><span class="pickbtn" data-t="f_choose">Choose a photo or video</span><span class="pickname" id="video-name" data-t="f_nofile">No file chosen</span></label>
 <small class="small" data-t="f_video_hint">Send a photo (a sketch, a screenshot, a document) or tell us about the task in a video — we will write the spec and estimate from the file. Photos: JPG, PNG or WebP up to 10 MB; videos up to 50 MB, we watch the first 5 minutes.</small></div>
 <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 <button class="btn fill" type="submit" id="submit" data-t="f_submit">Send request</button>
@@ -451,13 +451,13 @@ var I18N = {
 
 var EXTRA = {
   ru: { seo_title: 'Сайты, веб‑приложения и Telegram‑боты под ключ — TPF Technology', seo_desc: 'Студия TPF Technology: сайты, веб‑приложения, магазины, Telegram‑боты и автоматизация под ключ. ТЗ и смета бесплатно до оплаты, код остаётся у вас.', cs_lead: 'Каждый проект проходит весь путь на нашей платформе: заявка, ТЗ и смета, разработка, проверки, запуск.', case1_tag: 'ЛЕНДИНГ', case1_title: 'Кофейня «Зерно»', case1_text: 'Одностраничный сайт: первый экран, меню с ценами, адрес и часы работы, звонок в одно касание. От заявки до рабочей версии — силами ИИ‑агентов, с автоматическими проверками сборки, безопасности и критериев приёмки.', case1_facts: ['Next.js', 'Адаптивная вёрстка', 'Исходный код у клиента'], case1_open: 'Открыть сайт →', case1_alt: 'Главный экран сайта кофейни «Зерно»', privacy: 'Политика обработки данных', f_email: 'E‑mail', f_consent: 'Нажимая кнопку, вы соглашаетесь на обработку указанных данных для ответа на заявку.',
-        f_video: 'Фото или видео (необязательно)', f_video_hint: 'Пришлите фото (эскиз, скриншот, документ) или расскажите о задаче на видео — мы составим по файлу ТЗ и смету. Фото JPG, PNG или WebP — до 10 МБ; видео — до 50 МБ, смотрим первые 5 минут.', in_video: 'Описание — в приложенном файле.', e_video: 'Файл слишком большой: фото — до 10 МБ, видео — до 50 МБ. Уменьшите его или опишите задачу текстом.', e_upload: 'Не получилось загрузить файл. Отправьте заявку без него или попробуйте ещё раз.', uploading: 'Загружаем файл… ', ok_video: 'Заявка принята. Мы посмотрим файл и пришлём ТЗ со сметой на вашу почту. Статус заказа: ', sending: 'Отправляем…', ok: 'Заявка принята. Мы отправили подтверждение на вашу почту. Статус заказа: ', ok_link: 'страница заказа',
+        f_video: 'Фото или видео (необязательно)', f_video_hint: 'Пришлите фото (эскиз, скриншот, документ) или расскажите о задаче на видео — мы составим по файлу ТЗ и смету. Фото JPG, PNG или WebP — до 10 МБ; видео — до 50 МБ, смотрим первые 5 минут.', in_video: 'Описание — в приложенном файле.', e_video: 'Файл слишком большой: фото — до 10 МБ, видео — до 50 МБ. Уменьшите его или опишите задачу текстом.', e_type: 'Не получилось открыть этот файл. Пришлите фото JPG или PNG либо видео MP4, MOV или WebM.', e_upload: 'Не получилось загрузить файл. Отправьте заявку без него или попробуйте ещё раз.', uploading: 'Загружаем файл… ', ok_video: 'Заявка принята. Мы посмотрим файл и пришлём ТЗ со сметой на вашу почту. Статус заказа: ', sending: 'Отправляем…', ok: 'Заявка принята. Мы отправили подтверждение на вашу почту. Статус заказа: ', ok_link: 'страница заказа',
         e_fields: 'Заполните имя, e‑mail и опишите задачу (не меньше 10 символов).', e_busy: 'Сейчас слишком много заявок. Попробуйте через час.', e_fail: 'Не получилось отправить. Попробуйте ещё раз чуть позже.' },
   en: { seo_title: 'Websites, web apps and Telegram bots — TPF Technology', seo_desc: 'TPF Technology builds websites, web apps, online shops and Telegram bots, and automates routine work. Spec and quote free before payment.', cs_lead: 'Every project runs end to end on our platform: request, spec and estimate, development, checks, launch.', case1_tag: 'LANDING PAGE', case1_title: 'Zerno coffee shop', case1_text: 'A one‑page site: hero, menu with prices, address and opening hours, one‑tap call. From request to live version by AI agents, with automated build, security and acceptance checks.', case1_facts: ['Next.js', 'Responsive layout', 'Client owns the source'], case1_open: 'Open the site →', case1_alt: 'Home screen of the Zerno coffee shop website', privacy: 'Privacy policy', f_email: 'Email', f_consent: 'By clicking the button, you agree that we process these details to answer your request.',
-        f_video: 'Photo or video (optional)', f_video_hint: 'Send a photo (a sketch, a screenshot, a document) or tell us about the task in a video — we will write the spec and estimate from the file. Photos: JPG, PNG or WebP up to 10 MB; videos up to 50 MB, we watch the first 5 minutes.', in_video: 'The description is in the attached file.', e_video: 'The file is too large: photos up to 10 MB, videos up to 50 MB. Make it smaller or describe the task in text.', e_upload: 'Could not upload the file. Send the request without it or try again.', uploading: 'Uploading the file… ', ok_video: 'Request received. We will look at the file and email you the spec and estimate. Order status: ', sending: 'Sending…', ok: 'Request received. We have emailed you a confirmation. Order status: ', ok_link: 'your order page',
+        f_video: 'Photo or video (optional)', f_video_hint: 'Send a photo (a sketch, a screenshot, a document) or tell us about the task in a video — we will write the spec and estimate from the file. Photos: JPG, PNG or WebP up to 10 MB; videos up to 50 MB, we watch the first 5 minutes.', in_video: 'The description is in the attached file.', e_video: 'The file is too large: photos up to 10 MB, videos up to 50 MB. Make it smaller or describe the task in text.', e_type: 'We could not open this file. Send a JPG or PNG photo, or an MP4, MOV or WebM video.', e_upload: 'Could not upload the file. Send the request without it or try again.', uploading: 'Uploading the file… ', ok_video: 'Request received. We will look at the file and email you the spec and estimate. Order status: ', sending: 'Sending…', ok: 'Request received. We have emailed you a confirmation. Order status: ', ok_link: 'your order page',
         e_fields: 'Please fill in your name, email and describe the task (at least 10 characters).', e_busy: 'Too many requests right now. Please try again in an hour.', e_fail: 'Could not send. Please try again a little later.' },
   zh: { seo_title: '网站、网络应用与 Telegram 机器人开发 — TPF Technology', seo_desc: 'TPF Technology 由工程师监督的 AI 智能体团队开发网站、网络应用、网店和 Telegram 机器人，并实现业务流程自动化。付款前免费提供规格书与报价，源代码归您所有。', cs_lead: '每个项目都在我们的平台上全流程完成：需求、规格书与报价、开发、检查、上线。', case1_tag: '落地页', case1_title: '“Zerno”咖啡馆', case1_text: '单页网站：首屏、带价格的菜单、地址与营业时间、一键拨号。从需求到正式上线均由 AI 智能体完成，并自动检查构建、安全与验收标准。', case1_facts: ['Next.js', '响应式布局', '源代码归客户所有'], case1_open: '打开网站 →', case1_alt: '“Zerno”咖啡馆网站首页', privacy: '隐私政策', f_email: '邮箱', f_consent: '点击按钮即表示您同意我们为回复需求而处理上述信息。',
-        f_video: '照片或视频（可选）', f_video_hint: '发送照片（草图、截图、文件），或用视频讲述需求——我们将根据文件编写规格书和报价。照片 JPG、PNG 或 WebP 最大 10 MB；视频最大 50 MB，仅查看前 5 分钟。', in_video: '需求说明见所附文件。', e_video: '文件过大：照片最大 10 MB，视频最大 50 MB。请缩小文件或用文字描述需求。', e_upload: '文件上传失败。请不带文件提交，或稍后重试。', uploading: '正在上传文件… ', ok_video: '需求已收到。我们将查看文件，并把规格书和报价发送到您的邮箱。订单状态：', sending: '正在提交…', ok: '需求已收到，确认邮件已发送至您的邮箱。订单状态：', ok_link: '订单页面',
+        f_video: '照片或视频（可选）', f_video_hint: '发送照片（草图、截图、文件），或用视频讲述需求——我们将根据文件编写规格书和报价。照片 JPG、PNG 或 WebP 最大 10 MB；视频最大 50 MB，仅查看前 5 分钟。', in_video: '需求说明见所附文件。', e_video: '文件过大：照片最大 10 MB，视频最大 50 MB。请缩小文件或用文字描述需求。', e_type: '无法打开此文件。请发送 JPG 或 PNG 照片，或 MP4、MOV、WebM 视频。', e_upload: '文件上传失败。请不带文件提交，或稍后重试。', uploading: '正在上传文件… ', ok_video: '需求已收到。我们将查看文件，并把规格书和报价发送到您的邮箱。订单状态：', sending: '正在提交…', ok: '需求已收到，确认邮件已发送至您的邮箱。订单状态：', ok_link: '订单页面',
         e_fields: '请填写姓名、邮箱并描述需求（不少于 10 个字符）。', e_busy: '当前请求过多，请一小时后再试。', e_fail: '提交失败，请稍后再试。' }
 };
 var LANGS = [['ru','RU'],['en','EN'],['nl','NL'],['zh','中文']];
@@ -683,9 +683,9 @@ EXTRA.nl = Object.assign({}, EXTRA.en, {
   seo_desc: 'TPF Technology bouwt websites, webapps, webshops en Telegram‑bots, en automatiseert werk met AI. Specificatie en offerte gratis voor betaling.',
   privacy: 'Privacybeleid', f_email: 'E‑mail',
   f_consent: 'Door op de knop te klikken gaat u ermee akkoord dat wij deze gegevens verwerken om uw aanvraag te beantwoorden.',
-  f_video: 'Foto of video (optioneel)', f_video_hint: 'Stuur een foto (schets, screenshot, document) of vertel over de opdracht in een video — wij maken de specificatie en offerte op basis van het bestand. Foto's JPG, PNG of WebP tot 10 MB; video's tot 50 MB, wij bekijken de eerste 5 minuten.',
-  in_video: 'De beschrijving staat in het bijgevoegde bestand.', e_video: 'Het bestand is te groot: foto's tot 10 MB, video's tot 50 MB. Maak het kleiner of beschrijf de opdracht in tekst.',
-  e_upload: 'Het bestand kon niet worden geüpload. Verstuur de aanvraag zonder bestand of probeer het opnieuw.', uploading: 'Bestand uploaden… ',
+  f_video: 'Foto of video (optioneel)', f_video_hint: 'Stuur een foto (schets, screenshot, document) of vertel over de opdracht in een video — wij maken de specificatie en offerte op basis van het bestand. Foto’s JPG, PNG of WebP tot 10 MB; video’s tot 50 MB, wij bekijken de eerste 5 minuten.',
+  in_video: 'De beschrijving staat in het bijgevoegde bestand.', e_video: 'Het bestand is te groot: foto’s tot 10 MB, video’s tot 50 MB. Maak het kleiner of beschrijf de opdracht in tekst.',
+  e_type: 'Wij konden dit bestand niet openen. Stuur een JPG- of PNG-foto, of een MP4-, MOV- of WebM-video.', e_upload: 'Het bestand kon niet worden geüpload. Verstuur de aanvraag zonder bestand of probeer het opnieuw.', uploading: 'Bestand uploaden… ',
   ok_video: 'Aanvraag ontvangen. Wij bekijken het bestand en mailen u de specificatie en offerte (in het Engels). Status van uw opdracht: ',
   sending: 'Versturen…', ok: 'Aanvraag ontvangen. U ontvangt een bevestiging per e‑mail (in het Engels). Status van uw opdracht: ', ok_link: 'uw opdrachtpagina',
   e_fields: 'Vul uw naam en e‑mailadres in en beschrijf de opdracht (minimaal 10 tekens).',
@@ -882,6 +882,29 @@ document.getElementById('video').addEventListener('change', showVideoName);
 var AUTO_TYPE = 5;
 document.getElementById('auto-cta').addEventListener('click', function () { document.getElementById('types').selectedIndex = AUTO_TYPE; });
 
+// A photo is redrawn in the browser as a JPEG of at most 2000 px before it goes up: a phone photo of 15 MB
+// becomes a few hundred KB, uploads in seconds and fits the limit, and a HEIC photo arrives as a JPEG
+// wherever the browser can open it. A file the browser cannot open is refused with a clear message.
+var PHOTO_SIDE = 2000;
+function isPhoto(file) { return /^image\//.test(file.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp|avif)$/i.test(file.name); }
+function shrinkPhoto(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, PHOTO_SIDE / Math.max(w, h, 1)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (b) {
+        if (!b) return reject(new Error('type'));
+        resolve(new File([b], (file.name || 'photo').replace(/\.[^.]*$/, '') + '.jpg', { type: 'image/jpeg' }));
+      }, 'image/jpeg', 0.88);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('type')); };
+    img.src = url;
+  });
+}
+
 document.getElementById('form').addEventListener('submit', function (ev) {
   ev.preventDefault();
   var f = ev.target, t = T(), msg = document.getElementById('msg'), btn = document.getElementById('submit');
@@ -890,7 +913,8 @@ document.getElementById('form').addEventListener('submit', function (ev) {
   var name = f.name.value.trim(), email = f.email.value.trim(), about = f.about.value.trim();
   var file = f.video.files && f.video.files[0];
   if (!name || !/^\S+@\S+\.\S+$/.test(email) || (about.length < 10 && !file)) { show(t.e_fields, true); return; }
-  if (file && file.size > (/^image\//.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name) ? 10 : 50) * 1024 * 1024) { show(t.e_video, true); return; }
+  var photo = file && isPhoto(file);
+  if (file && !photo && file.size > 50 * 1024 * 1024) { show(t.e_video, true); return; }
   if (!about) about = t.in_video;
   btn.disabled = true; show(file ? t.uploading + '0%' : t.sending);
   function json(r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); }
@@ -899,7 +923,7 @@ document.getElementById('form').addEventListener('submit', function (ev) {
     if (!file) return Promise.resolve(null);
     return fetch('/uploads', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ size: file.size, filename: file.name || 'video.mp4' }) }).then(json).then(function (r) {
-        if (!r.ok) throw new Error(r.status === 429 ? 'busy' : 'upload');
+        if (!r.ok) throw new Error(r.status === 429 ? 'busy' : r.status === 415 ? 'type' : r.status === 422 ? 'big' : 'upload');
         var u = r.d, n = 0;
         function next() {
           if (n >= u.chunks) return { id: u.id, token: u.token };
@@ -915,7 +939,11 @@ document.getElementById('form').addEventListener('submit', function (ev) {
         return next();
       });
   }
-  upload().then(function (video) {
+  (photo ? shrinkPhoto(file) : Promise.resolve(file)).then(function (ready) {
+    file = ready;
+    if (photo && file.size > 10 * 1024 * 1024) throw new Error('big');
+    return upload();
+  }).then(function (video) {
     if (file) show(t.sending);
     return fetch('/orders', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ client_name: name, client_email: email, language: lang === 'nl' ? 'en' : lang, channel: 'site',
@@ -924,7 +952,8 @@ document.getElementById('form').addEventListener('submit', function (ev) {
       if (r.ok) { f.reset(); showVideoName(); show(file ? t.ok_video : t.ok, false, r.d.portal_url); }
       else show(r.status === 429 ? t.e_busy : r.status === 422 ? t.e_fields : t.e_fail, true);
     })
-    .catch(function (e) { show(e && e.message === 'busy' ? t.e_busy : e && e.message === 'upload' ? t.e_upload : t.e_fail, true); })
+    .catch(function (e) { var m = e && e.message;
+      show(m === 'busy' ? t.e_busy : m === 'type' ? t.e_type : m === 'big' ? t.e_video : m === 'upload' ? t.e_upload : t.e_fail, true); })
     .finally(function () { btn.disabled = false; });
 });
 </script>
