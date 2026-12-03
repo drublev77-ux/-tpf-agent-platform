@@ -65,11 +65,15 @@ if proc.returncode != 0:
     raise SystemExit(proc.returncode)
 
 raw = proc.stdout.strip()
-print(raw)
 
 try:
     data = json.loads(raw)
-    result = data['content'][0]['text']
+    # Newer models may put a thinking block first, so collect every text block.
+    result = '\n'.join(
+        block['text'] for block in data['content'] if block.get('type') == 'text'
+    ).strip()
+    if not result:
+        raise ValueError('the response has no text')
 except Exception as exc:
     print(f'Failed to parse response from Anthropic: {exc}', file=sys.stderr)
     print(raw, file=sys.stderr)
