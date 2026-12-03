@@ -47,7 +47,7 @@ user_message = (
 
 payload = {
     "model": os.environ['ANTHROPIC_MODEL'],
-    "max_tokens": 1800,
+    "max_tokens": 8000,   # the model may think first; 1800 left no room for the answer on a larger diff
     "system": system_prompt,
     "messages": [
         {"role": "user", "content": user_message}
@@ -81,7 +81,7 @@ try:
         block['text'] for block in data['content'] if block.get('type') == 'text'
     ).strip()
     if not result:
-        raise ValueError('the response has no text')
+        raise ValueError(f"the response has no text (stop_reason: {data.get('stop_reason')})")
 except Exception as exc:
     print(f'Failed to parse response from Anthropic: {exc}', file=sys.stderr)
     print(raw, file=sys.stderr)
