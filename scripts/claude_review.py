@@ -19,6 +19,13 @@ def read_file(path):
         return ''
 
 
+# Prerendered pages repeat the same change several times, so a diff can run to megabytes;
+# the model gets the first part and is told that the rest was cut.
+MAX_DIFF = 300_000
+diff_text = read_file('/tmp/claude.diff')
+if len(diff_text) > MAX_DIFF:
+    diff_text = diff_text[:MAX_DIFF] + f"\n... [diff cut: {len(diff_text) - MAX_DIFF} more characters not shown]"
+
 system_prompt = (
     'You are a senior software engineer and code reviewer. '
     'Review the patch for correctness, security, maintainability, and testability. '
@@ -34,13 +41,13 @@ user_message = (
     "Review the following diff and answer in Russian unless the user explicitly asks otherwise.\n\n"
     "Provide: 1) Key findings, 2) Risks, 3) Suggested fixes.\n\n"
     "Diff:\n```diff\n"
-    f"{read_file('/tmp/claude.diff')}\n"
+    f"{diff_text}\n"
     "```"
 )
 
 payload = {
     "model": os.environ['ANTHROPIC_MODEL'],
-    "max_tokens": 1800,
+    "max_tokens": 8000,   # the model may think first; 1800 left no room for the answer on a larger diff
     "system": system_prompt,
     "messages": [
         {"role": "user", "content": user_message}
@@ -54,8 +61,9 @@ proc = subprocess.run(
         '-H', 'x-api-key: ' + os.environ['ANTHROPIC_API_KEY'],
         '-H', 'anthropic-version: 2023-06-01',
         '-H', 'content-type: application/json',
-        '--data-binary', json.dumps(payload),
+        '--data-binary', '@-',      # the body goes through stdin: a large diff exceeds the argument limit
     ],
+    input=json.dumps(payload),
     capture_output=True,
     text=True,
 )
@@ -73,7 +81,7 @@ try:
         block['text'] for block in data['content'] if block.get('type') == 'text'
     ).strip()
     if not result:
-        raise ValueError('the response has no text')
+        raise ValueError(f"the response has no text (stop_reason: {data.get('stop_reason')})")
 except Exception as exc:
     print(f'Failed to parse response from Anthropic: {exc}', file=sys.stderr)
     print(raw, file=sys.stderr)
