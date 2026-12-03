@@ -367,8 +367,10 @@ def _page(name: str) -> FileResponse:
     """A page of the studio site with its text already in the HTML (scripts/prerender_site.py); the source
     page, which fills itself in the browser, when the copy is missing."""
     path = SITE_DIR / f"index.{name}.html"
+    # The order form lives on this page: browsers ask again every time, so a fix reaches a visitor at once;
+    # the CDN keeps it for five minutes and drops it on each deploy.
     return FileResponse(path if path.is_file() else SITE_DIR / "index.html", media_type="text/html; charset=utf-8",
-                        headers={"Cache-Control": "public, max-age=300"})
+                        headers={"Cache-Control": "public, max-age=0, s-maxage=300, must-revalidate"})
 
 
 @page("/")
