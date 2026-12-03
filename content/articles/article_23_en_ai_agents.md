@@ -107,11 +107,11 @@ Realistic benchmarks for a well-defined small-business automation project in 202
 
 | Scope | What you get | Typical price |
 | :--- | :--- | :--- |
-| Booking / order agent | A bot that takes bookings or orders, saves them to a database, sends confirmations and webhooks to your CRM or automation tool | from ~$1,360 |
-| Web application with an admin panel | The agent's working environment: database, admin UI, Excel import/export, document generation, e-mail automation | from ~$1,900 |
-| Multi-user system with accounts and roles | For teams: each employee sees their own queue, the agent drafts, employees confirm | from ~$2,800 |
+| Booking / order agent | A bot that takes bookings or orders, saves them to a database, sends confirmations and webhooks to your CRM or automation tool | by estimate |
+| Web application with an admin panel | The agent's working environment: database, admin UI, Excel import/export, document generation, e-mail automation | by estimate |
+| Multi-user system with accounts and roles | For teams: each employee sees their own queue, the agent drafts, employees confirm | by estimate |
 
-Running costs are modest: hosting plus the AI model usage, typically tens of dollars per month for small-business volumes.
+Running costs are modest: hosting plus the AI model usage, which stays small at small-business volumes.
 
 When comparing offers, watch the structure as much as the number: a fixed price with a free spec, staged payment (half before start, half after your review of the test version), and full ownership of the source code on your side are the markers of a vendor who plans to still be around next year.
 

@@ -97,14 +97,14 @@ Om de veiligheid te waarborgen, gelden er duidelijke grenzen:
 
 Investeren in AI-automatisering is toegankelijk doordat MKB-bedrijven stapsgewijs kunnen bouwen. Projecten worden fasengewijs uitgevoerd op basis van bewezen rendement.
 
-In onderstaande tabel vindt u een overzicht van de indicatieve investeringen en doorlooptijden in 2026:
+In onderstaande tabel vindt u een overzicht van de soorten oplossingen en doorlooptijden in 2026; de prijs staat in een gratis offerte vóór betaling:
 
-| Categorie / Complexiteit | Type Oplossing | Indicatieve Investering (EUR) | Doorlooptijd |
+| Categorie / Complexiteit | Type Oplossing | Investering | Doorlooptijd |
 | :--- | :--- | :--- | :--- |
-| **Eenvoudige automatisering** | Telegram-bot voor meldingen of eenvoudige vragen | Vanaf € 480 | 1 - 3 werkdagen |
-| **Gemiddelde automatisering** | Telegram-bot met boekingssysteem & web-beheeromgeving | Vanaf € 1.200 | 1 - 2 weken |
-| **Maatwerk procesautomatisering** | Webapplicatie / AI-agent koppeling met CRM & ERP | Vanaf € 1.700 | 2 - 4 weken |
-| **Uitgebreide maatwerkoplossing** | Volledige AI-gestuurde workflow over meerdere systemen | € 3.000 - € 7.000+ | 4 - 8 weken |
+| **Eenvoudige automatisering** | Telegram-bot voor meldingen of eenvoudige vragen | Laag | 1 - 3 werkdagen |
+| **Gemiddelde automatisering** | Telegram-bot met boekingssysteem & web-beheeromgeving | Gemiddeld | 1 - 2 weken |
+| **Maatwerk procesautomatisering** | Webapplicatie / AI-agent koppeling met CRM & ERP | Hoger | 2 - 4 weken |
+| **Uitgebreide maatwerkoplossing** | Volledige AI-gestuurde workflow over meerdere systemen | Hoogst, op offerte | 4 - 8 weken |
 
 Door modulair te bouwen verdient een eerste automatisering zich snel terug, waarna vervolgstappen gefinancierd worden uit de behaalde tijdwinst.
 
@@ -122,13 +122,13 @@ Onze werkwijze biedt maximale zekerheid en transparantie voor de MKB-ondernemer:
 * **AI-agents onder menselijke supervisie:** Het ontwikkelwerk wordt uitgevoerd door een team van AI-agents onder continu toezicht van ervaren software-engineers.
 * **Toegankelijke communicatie:** Nederlandse en Vlaamse klanten kunnen in het Nederlands communiceren; TPF antwoordt in het Engels voor maximale ontwikkelsnelheid.
 
-Onze transparante basisprijzen:
-* Landingspagina: vanaf € 700
-* Complete website: vanaf € 880
-* Maatwerk webapplicatie: vanaf € 1.700
-* Professionele webshop: vanaf € 1.700
-* Eenvoudige Telegram-bot: vanaf € 480
-* Telegram-bot met boekingssysteem en web-beheeromgeving: vanaf € 1.200
+Wat wij bouwen (prijs op offerte, gratis en vóór betaling):
+* Landingspagina
+* Complete website
+* Maatwerk webapplicatie
+* Professionele webshop
+* Eenvoudige Telegram-bot
+* Telegram-bot met boekingssysteem en web-beheeromgeving
 
 ---
 

@@ -97,15 +97,15 @@ By starting with a single high-impact workflow—such as lead enrichment or supp
 
 At **TPF Technology** ([tpf-technology.com](https://tpf-technology.com)), we specialize in building custom software solutions and AI agent integrations for small and mid-sized businesses. We combine modern artificial intelligence with hands-on senior engineering oversight to deliver reliable, production-ready systems.
 
-### Transparent Baseline Pricing (EUR)
-- **Simple Telegram Bot**: From €480
-- **Telegram Bot with Booking**: From €1,200
-- **Landing Page**: From €700
-- **Multi-Page Website**: From €880
-- **Web Application**: From €1,700
-- **App with User Accounts**: From €2,500
-- **Online Shop / E-Commerce**: From €1,700
-- **PWA / Mobile Application**: From €1,700
+### What We Build (priced by a free estimate)
+- **Simple Telegram Bot**
+- **Telegram Bot with Booking**
+- **Landing Page**
+- **Multi-Page Website**
+- **Web Application**
+- **App with User Accounts**
+- **Online Shop / E-Commerce**
+- **PWA / Mobile Application**
 
 ### Our Process and Guarantees
 - **Free Specification and Estimate**: We analyze your business requirements and provide a detailed specification and fixed price estimate usually within one hour—completely free of charge and before any payment.

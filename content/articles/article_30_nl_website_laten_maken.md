@@ -71,15 +71,15 @@ Maatwerkontwikkeling omzeilt deze problemen door uitsluitend te bouwen wat u nod
 
 ## Wat kost een conversiegerichte website laten maken voor het MKB in 2026?
 
-Bij het overwegen van een **website laten maken MKB** vraagt elke ondernemer naar de kosten. Bij een professionele softwarestudio die werkt met transparante tarieven, zien de basisprijzen er in 2026 als volgt uit:
+Bij het overwegen van een **website laten maken MKB** vraagt elke ondernemer naar de kosten. Bij TPF Technology krijgt u voor elk type een vaste offerte — gratis en vóór betaling:
 
-* **Landingspagina (vanaf € 700):** Gericht op één product of dienst met een strakke conversiefocus.
-* **Meerdere pagina's website (vanaf € 880):** Complete bedrijfswebsite (Home, Over ons, Diensten, Contact) geoptimaliseerd voor zoekmachines.
-* **Webshop (vanaf € 1.700):** Volledige online winkel met veilige afrekening en productbeheer.
-* **Webapplicatie (vanaf € 1.700):** Maatwerk software zoals klantenportalen of boekingssystemen.
+* **Landingspagina:** Gericht op één product of dienst met een strakke conversiefocus.
+* **Meerdere pagina's website:** Complete bedrijfswebsite (Home, Over ons, Diensten, Contact) geoptimaliseerd voor zoekmachines.
+* **Webshop:** Volledige online winkel met veilige afrekening en productbeheer.
+* **Webapplicatie:** Maatwerk software zoals klantenportalen of boekingssystemen.
 
 ### Echte kosten en ROI-denken
-Kijk bij het vergelijken van offertes niet alleen naar de aanschafprijs, maar reken in termen van Return on Investment (ROI). Een goedkope website van € 400 die per jaar nul leads oplevert, is weggegooid geld. Een conversiegerichte website van € 880 die maandelijks twee extra zakelijke klanten binnenhaalt, heeft zichzelf binnen enkele weken terugverdiend.
+Kijk bij het vergelijken van offertes niet alleen naar de aanschafprijs, maar reken in termen van Return on Investment (ROI). Een goedkope website die per jaar nul leads oplevert, is weggegooid geld. Een conversiegerichte website die maandelijks twee extra zakelijke klanten binnenhaalt, heeft zichzelf binnen enkele weken terugverdiend.
 
 ---
 
@@ -121,13 +121,13 @@ Neem contact op met **TPF Technology**. Stuur uw wensen in het Nederlands of Eng
 ### Meta Description Variants
 
 1. **Variant 1 (156 tekens):**  
-   Wilt u een website laten maken voor uw MKB-bedrijf die écht leads oplevert? Ontdek de 7 conversieregels. Prijzen vanaf €700. Gratis offerte binnen 1 uur!
+   Wilt u een website laten maken voor uw MKB-bedrijf die écht leads oplevert? Ontdek de 7 conversieregels. Gratis offerte binnen 1 uur!
 
 2. **Variant 2 (154 tekens):**  
-   Laat uw MKB website transformeren tot leadmachine! Bekijk onze 7 gouden conversieregels. Maatwerk vanaf 700 EUR. Ontvang een gratis offerte binnen 1 uur.
+   Laat uw MKB website transformeren tot leadmachine! Bekijk onze 7 gouden conversieregels. Maatwerk, gratis offerte binnen 1 uur.
 
 3. **Variant 3 (158 tekens):**  
-   Website laten maken voor MKB? Voorkom trage templates en kies voor conversie. Landingspagina vanaf €700, webshop vanaf €1700. Gratis offerte binnen 1 uur!
+   Website laten maken voor MKB? Voorkom trage templates en kies voor conversie. Van landingspagina tot webshop: gratis offerte binnen 1 uur!
 
 ---
 

@@ -80,8 +80,8 @@ Development pricing depends on business logic complexity, database requirements,
 
 | Bot Type & Complexity | Key Included Features | Estimated Price (EUR) | Timeline |
 | :--- | :--- | :--- | :--- |
-| **Simple Menu & FAQ Bot** | Navigation menus, command handlers, broadcast messaging, basic web admin config | From €480 | 3 – 5 Business Days |
-| **Booking & Ordering Bot** | Step-by-step order forms, instant owner notifications, database storage, web admin panel | From €1,200 | 10 – 15 Business Days |
+| **Simple Menu & FAQ Bot** | Navigation menus, command handlers, broadcast messaging, basic web admin config | By estimate | 3 – 5 Business Days |
+| **Booking & Ordering Bot** | Step-by-step order forms, instant owner notifications, database storage, web admin panel | By estimate | 10 – 15 Business Days |
 | **Telegram Mini App (TMA)** | Custom web frontend, interactive dashboards, dynamic catalogs, complex external API integrations | Custom Quote (Scope-Based) | 3 – 6 Weeks |
 
 Extremely low quotes usually indicate missing persistent databases, hardcoded text, absent rate limiting, or restricted source code ownership.
@@ -107,7 +107,7 @@ Ask candidate software developers these questions during your discovery call:
 When you partner with TPF Technology, you benefit from an efficient, transparent software engineering process:
 
 * **Free Specification & Estimate Within 1 Hour:** Submit your project vision, and our engineering team provides a detailed written specification and fixed-price estimate usually within one hour, completely free before any payment.
-* **Transparent Baseline Pricing:** Simple menu bots start from **480 EUR**, while interactive booking bots featuring step-by-step ordering, real-time owner notifications, and web admin panels start from **1,200 EUR**.
+* **Transparent Pricing:** Every bot — from a simple menu bot to an interactive booking bot with step-by-step ordering, real-time owner notifications and a web admin panel — gets a fixed estimate before any payment.
 * **Engineers Overseeing AI Agents:** We combine high-speed AI agent code generation with strict oversight by senior human software engineers who verify quality, security architecture, and system integration.
 * **100% Code Ownership & 50/50 Payment Model:** You receive total ownership of all source code repositories and project assets. Work proceeds on a **50/50 payment model**: 50% initial deposit, and 50% only after you test and accept the working review version.
 * **Honest Integration Limits:** We integrate open APIs cleanly and reliably. However, we maintain honest technical boundaries: we do not connect banks directly without open APIs, closed government systems, on-premise software, or services without open APIs.
@@ -126,9 +126,9 @@ Contact **TPF Technology** today at **[orders@tpf-technology.com](mailto:orders@
 ---
 
 ### Meta Description Variants
-1. Hire a Telegram bot developer with confidence. Read our 12-point architecture checklist, pricing from 480 EUR, and get a free spec in 1 hour from TPF!
-2. Looking to hire a Telegram bot developer? Learn key security, webhook specs, costs from 480 EUR, and request a free spec in 1 hour with TPF Technology.
-3. Plan your Telegram bot or Mini App project. Explore costs from 480 EUR, top hiring checklists, and claim your free custom spec in 1 hour at TPF Technology!
+1. Hire a Telegram bot developer with confidence. Read our 12-point architecture checklist and get a free spec and estimate in 1 hour from TPF!
+2. Looking to hire a Telegram bot developer? Learn key security and webhook specs, and request a free spec in 1 hour with TPF Technology.
+3. Plan your Telegram bot or Mini App project. Explore cost drivers, top hiring checklists, and claim your free custom spec in 1 hour at TPF Technology!
 
 ### URL Slug
 hire-telegram-bot-developer-checklist-guide

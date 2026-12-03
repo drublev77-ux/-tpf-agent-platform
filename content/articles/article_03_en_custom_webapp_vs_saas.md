@@ -1,6 +1,6 @@
 # Custom Web Application Development for Small Business: How SMBs Can Scale Without Recurring License Fees
 
-Every growing business eventually hits a subscription tipping point. In the early days, off-the-shelf Software-as-a-Service (SaaS) tools feel convenient. You sign up for a CRM for $30 per user, an inventory tracking tool, and a project management portal. It is quick and requires minimal initial capital.
+Every growing business eventually hits a subscription tipping point. In the early days, off-the-shelf Software-as-a-Service (SaaS) tools feel convenient. You sign up for a CRM billed per user, an inventory tracking tool, and a project management portal. It is quick and requires minimal initial capital.
 
 However, as your team grows from five employees to twenty or fifty, those per-seat fees accumulate into a heavy recurring liability. What started as an affordable software stack turns into thousands of dollars leaving your business every single month. Worse, your team ends up twisting its operations to fit rigid SaaS templates rather than building processes that provide a true competitive advantage.
 
@@ -42,15 +42,15 @@ A custom web app is the ideal choice when:
 To see how the economics shift, consider an SMB with 20 team members needing workflow tracking, client management, and role-based permissions.
 
 ### The SaaS Path (Rental Model)
-* **Combined SaaS stack:** $35 per user/month across 3 core SaaS platforms = $105 per user/month.
-* **Monthly software cost:** 20 users × $105/month = $2,100 per month.
-* **Annual software spend:** $25,200 per year.
-* **3-Year cumulative cost:** **$75,600** (excluding price increases).
+* **Combined SaaS stack:** three core SaaS platforms, each billed per user every month.
+* **Monthly software cost:** the per-user fee of all three tools, multiplied by 20 users.
+* **Annual software spend:** twelve of those monthly bills, every year, with nothing owned at the end.
+* **3-Year cumulative cost:** **36 monthly bills** for the whole team (excluding price increases).
 
 ### The Custom Web Application Path (Ownership Model)
-* **Initial custom app build:** €2,500 (web app with user accounts and roles).
-* **Cloud hosting & maintenance:** ~$50 per month ($1,800 over 3 years).
-* **3-Year cumulative cost:** **~$4,500**.
+* **Initial custom app build:** a one-off cost for a web app with user accounts and roles, fixed in the estimate before work starts.
+* **Cloud hosting & maintenance:** a small monthly hosting fee that does not grow with the number of users.
+* **3-Year cumulative cost:** **a fraction of the SaaS total** for a team of this size, and the software is yours.
 
 In this illustrative scenario, the custom web app pays for itself within months. Over three years, the business saves tens of thousands of dollars in license fees—capital that can be deployed into marketing, hiring, or core operations.
 
@@ -87,15 +87,15 @@ The build process is structured to be fast, transparent, and risk-free:
 
 ## Transparent Budgeting: What Custom Small Business Development Costs
 
-Custom software development is accessible for small business budgets when built efficiently. TPF Technology offers transparent baseline pricing across a full suite of custom solutions:
+Custom software development is accessible for small business budgets when built efficiently. TPF Technology prices every project by estimate — free, and before any payment — across a full suite of custom solutions:
 
-* **Landing page:** from €700 — Ideal for targeted lead capture and product launches.
-* **Multi-page website:** from €880 — Complete corporate web presence.
-* **Web app with admin area:** from €1,700 — Internal management tools and operational dashboards.
-* **App with user accounts/roles:** from €2,500 — Multi-user web platforms with permissions, accounts, and client portals.
-* **Online shop:** from €1,700 — E-commerce platforms with custom checkout workflows.
-* **Simple Telegram bot:** from €480 — Automated customer messaging and instant alerts.
-* **Booking bot with web admin:** from €1,200 — Automated appointment scheduling backed by a web management panel.
+* **Landing page** — Ideal for targeted lead capture and product launches.
+* **Multi-page website** — Complete corporate web presence.
+* **Web app with admin area** — Internal management tools and operational dashboards.
+* **App with user accounts/roles** — Multi-user web platforms with permissions, accounts, and client portals.
+* **Online shop** — E-commerce platforms with custom checkout workflows.
+* **Simple Telegram bot** — Automated customer messaging and instant alerts.
+* **Booking bot with web admin** — Automated appointment scheduling backed by a web management panel.
 
 ---
 
