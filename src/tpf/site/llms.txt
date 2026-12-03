@@ -6,8 +6,8 @@ Works in English, Russian and Chinese. Orders are taken through the form on the 
 
 ## Pages
 
-- [English](https://tpf-technology.com/en): services, prices, selected work, request form
-- [Русский](https://tpf-technology.com/ru): услуги, цены, проекты, форма заявки
+- [English](https://tpf-technology.com/en): services, pricing, selected work, request form
+- [Русский](https://tpf-technology.com/ru): услуги, стоимость, проекты, форма заявки
 - [中文](https://tpf-technology.com/zh): 服务、价格、项目、需求表单
 - [Websites and landing pages](https://tpf-technology.com/en/websites)
 - [Web applications](https://tpf-technology.com/en/web-apps)
@@ -26,9 +26,9 @@ Works in English, Russian and Chinese. Orders are taken through the form on the 
 - Process automation: requests, reminders, documents and data exchange between services run by themselves in an application built around the client's process
 - Mobile apps as installable web applications (own icon, full screen, no app stores)
 
-## Prices
+## Pricing
 
-Current "from" prices in euros and US dollars are listed at https://tpf-technology.com/en#prices. The price depends on the scope; anything not on the list is sized and priced by estimate.
+The site lists no fixed prices: every project is priced by estimate, because the price depends on the scope. The specification and estimate are free and come before any payment, usually within an hour of the request; payment is in euros or US dollars, 50/50.
 
 ## Technology
 
