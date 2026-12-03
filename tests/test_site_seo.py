@@ -18,6 +18,9 @@ spec = importlib.util.spec_from_file_location("prerender_site", ROOT / "scripts"
 prerender = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prerender)
 
+# An amount of money as the site might write it: 700 €, €2,150, $780, 65 600 ₽, 700 欧元.
+PRICE = re.compile(r"(?:€|\$|₽)\s?\d|\d[\d\s.,]*\s?(?:€|₽|欧元|美元)")
+
 
 @pytest.mark.parametrize("name,lang,address", [("root", "ru", "/"), ("ru", "ru", "/"), ("en", "en", "/en"), ("nl", "nl", "/nl"), ("zh", "zh-CN", "/zh")])
 def test_each_language_page_is_filled_in_and_fresh(name, lang, address):
@@ -44,10 +47,8 @@ def test_each_language_page_is_filled_in_and_fresh(name, lang, address):
     faq = next(g for g in ld["@graph"] if g["@type"] == "FAQPage")        # the questions block, readable by search engines
     assert len(faq["mainEntity"]) == 6 and html.count("<details>") == 6 and 'id="faq"' in html
     assert all(q["acceptedAnswer"]["text"] and "{" not in q["acceptedAnswer"]["text"] for q in faq["mainEntity"])
-    assert re.sub(r"\D", "", ld["@graph"][0]["hasOfferCatalog"]["itemListElement"][0]["priceSpecification"]["minPrice"].__str__()) in re.sub(r"\D", "", faq["mainEntity"][0]["acceptedAnswer"]["text"])
-    offers = ld["@graph"][0]["hasOfferCatalog"]["itemListElement"]      # the services and "from" prices the page shows
-    assert len(offers) == 8 and [o["priceSpecification"]["minPrice"] for o in offers[:2]] == [700, 880]
-    assert all(o["priceSpecification"]["priceCurrency"] == "EUR" and o["itemOffered"]["name"] for o in offers)
+    assert "hasOfferCatalog" not in ld["@graph"][0]            # the site shows no prices: every project is priced by estimate
+    assert not PRICE.search(text), PRICE.search(text)
     assert 'rel="preload" as="image" href="/brand-hero.jpg"' in html and 'fetchpriority="high"' in html
 
 
@@ -116,7 +117,7 @@ SERVICE_SLUGS = ("websites", "web-apps", "online-shops", "telegram-bots", "crm-i
 
 
 @pytest.mark.parametrize("lang", ["ru", "en", "nl", "zh"])
-def test_each_service_has_a_page_in_each_language_with_the_home_page_prices(lang):
+def test_each_service_has_a_page_in_each_language_priced_by_estimate(lang):
     home = (SITE / f"index.{lang}.html").read_text(encoding="utf-8")
     sums = re.findall(r'<div class="sum">(.*?)</div>', home)
     for slug in SERVICE_SLUGS:
@@ -130,9 +131,10 @@ def test_each_service_has_a_page_in_each_language_with_the_home_page_prices(lang
         desc = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
         assert 15 <= len(title) <= 70 and (40 if lang == "zh" else 80) <= len(desc) <= 200, (slug, len(title), len(desc))  # Chinese says it in fewer characters
         shown = re.findall(r'<div class="sum">(.*?)</div>', page)
-        assert shown and set(shown) <= set(sums), (slug, shown)                # the same prices as the home page
+        assert shown and set(shown) <= set(sums), (slug, shown)                # the same 'on quote' rows as the home page
+        assert not PRICE.search(page), (slug, PRICE.search(page))
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))
-        assert ld["@graph"][0]["@type"] == "Service" and ld["@graph"][0]["offers"]["priceSpecification"]["minPrice"] > 0
+        assert ld["@graph"][0]["@type"] == "Service" and "offers" not in ld["@graph"][0]
 
 
 LANDING_SLUGS = ("agri-digital", "mkb-website", "mvp-ai")   # the niche landing pages the outreach campaigns link to
@@ -145,10 +147,11 @@ def test_each_niche_landing_page_exists_in_each_language(lang):
         assert f'<link rel="canonical" href="https://tpf-technology.com/{lang}/{slug}">' in page
         assert len(re.findall(r"<h1>", page)) == 1 and 'href="/' + lang + '#contact"' in page
         assert 'src="/consent.js?v=2"' in page
-        shown = re.findall(r'<div class="sum">(.*?)</div>', page)   # the niche packages carry their own prices
+        shown = re.findall(r'<div class="sum">(.*?)</div>', page)   # the niche packages, each priced by estimate
         assert shown and all(s.strip() for s in shown), (slug, shown)
+        assert not PRICE.search(page), (slug, PRICE.search(page))
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))
-        assert ld["@graph"][0]["@type"] == "Service" and ld["@graph"][0]["offers"]["priceSpecification"]["minPrice"] > 0
+        assert ld["@graph"][0]["@type"] == "Service" and "offers" not in ld["@graph"][0]
 
 
 def test_niche_landing_pages_are_served_and_in_the_sitemap(pool, settings, monkeypatch):
@@ -201,7 +204,7 @@ def test_google_analytics_waits_for_consent(pool, settings, monkeypatch):
     get_settings.cache_clear()
 
 
-@pytest.mark.parametrize("name,choose", [("ru", "Выбрать видео"), ("en", "Choose a video"), ("nl", "Video kiezen"), ("zh", "选择视频")])
+@pytest.mark.parametrize("name,choose", [("ru", "Выбрать фото или видео"), ("en", "Choose a photo or video"), ("nl", "Foto of video kiezen"), ("zh", "选择照片或视频")])
 def test_the_video_field_speaks_the_page_language(name, choose):
     """The browser's own file button is labelled in the browser's language (a Russian browser showed
     "Выберите файл" on the English page); the page labels its own button instead."""
