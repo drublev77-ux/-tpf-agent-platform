@@ -255,3 +255,63 @@ def test_order_with_a_video_waits_for_it_then_reaches_the_analyst(client, monkey
     assert outcome.event == "intake_accepted" and outcome.data == {"video": "failed"}
     last = call(orch.pool.fetchrow, "SELECT direction, text FROM messages WHERE order_id=$1 ORDER BY id DESC LIMIT 1", oid)
     assert last["direction"] == "out" and "разобрать его не удалось" in last["text"]
+
+
+def test_photo_upload_is_accepted_and_limited(client):
+    from tpf.api import uploads
+    assert client.post("/uploads", json={"size": uploads.MAX_PHOTO_SIZE + 1, "filename": "scan.JPG"}).status_code == 422
+    for name in ("scan.jpg", "scan.jpeg", "sketch.PNG", "shot.webp"):
+        assert client.post("/uploads", json={"size": 100, "filename": name}).status_code == 201
+    assert client.post("/uploads", json={"size": 100, "filename": "scan.heic"}).status_code == 415
+
+
+def test_photo_type_is_judged_by_its_first_bytes():
+    from tpf.tools import video as video_tool
+    assert video_tool.photo_type(b"\xff\xd8\xff\xe0rest") == "image/jpeg"
+    assert video_tool.photo_type(b"\x89PNG\r\n\x1a\nrest") == "image/png"
+    assert video_tool.photo_type(b"RIFF\x00\x00\x00\x00WEBPVP8 ") == "image/webp"
+    assert video_tool.photo_type(b"not a photo at all") is None
+
+
+def test_order_with_a_photo_is_read_as_one_image(client, monkeypatch):
+    from tpf.agents import video as video_agent
+    from tpf.agents.base import Ctx
+    from tpf.api.main import app
+    from tpf.tools import video as video_tool
+
+    data = b"\xff\xd8\xff\xe0" + b"jpeg" * 200
+    u, last = _upload(client, data, name="sketch.jpg")
+    assert last["complete"]
+    r = client.post("/orders", json={"client_name": "Анна", "client_email": "anna@example.com", "language": "ru",
+                                     "request_text": "[Сайт] Описание — в приложенном файле.",
+                                     "video": {"id": u["id"], "token": u["token"]}})
+    assert r.status_code == 201
+    oid = r.json()["order"]["id"]
+    orch = app.state.orch
+    call = client.portal.call
+    seen: dict = {}
+
+    async def fake_look(path, workdir):
+        seen["bytes"] = path.read_bytes()
+        return video_tool.Watched(0.0, frames=[(0.0, b"\xff\xd8small")], speech_note="a photo has no sound")
+
+    async def no_watch(*a, **kw):
+        raise AssertionError("a photo is not a video")
+    monkeypatch.setattr(video_tool, "look", fake_look)
+    monkeypatch.setattr(video_tool, "watch", no_watch)
+
+    class LLM:
+        async def structured(self, **kw):
+            seen["llm"] = kw
+            return {"summary": "Эскиз главной страницы салона.", "shown": "Рисунок от руки", "details": ["Кнопка записи"], "unclear": []}
+
+    async def go():
+        order = await orch.get_order(oid)
+        return await video_agent.run(Ctx(orch, LLM(), orch.settings, None, None, None, order, payload={"upload_id": u["id"]}))
+    outcome = call(lambda: go())
+    assert seen["bytes"] == data and outcome.data == {"video": "processed"}
+    assert [i["label"] for i in seen["llm"]["images"]] == ["The photo the client attached"]
+    assert seen["llm"]["system"] == video_agent.PHOTO_SYSTEM
+    text = call(orch.pool.fetchval, "SELECT text FROM messages WHERE order_id=$1 ORDER BY id DESC LIMIT 1", oid)
+    assert text.startswith("[Что на вашем фото") and "Кнопка записи" in text
+    assert call(orch.pool.fetchval, "SELECT count(*) FROM video_chunks WHERE upload_id=$1", u["id"]) == 0

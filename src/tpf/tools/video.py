@@ -1,5 +1,6 @@
 """What a worker can get out of a client's video without watching it: still frames across its length and
-the words spoken in it. ffmpeg cuts the frames; the speech is recognised in a child process."""
+the words spoken in it. ffmpeg cuts the frames; the speech is recognised in a child process. A photo is the same
+kind of evidence with one frame and no speech: `look` makes it small enough for the model."""
 from __future__ import annotations
 
 import asyncio
@@ -16,6 +17,7 @@ log = logging.getLogger("tpf.video")
 
 MAX_SECONDS = 300          # only the first five minutes are looked at
 MAX_FRAMES = 16
+PHOTO_SIDE = 2000          # the longer side of a photo shown to the model; documents stay readable at this size
 SPEECH_CMD = [sys.executable, "-m", "tpf.tools.speech"]
 
 
@@ -101,3 +103,30 @@ async def watch(path: Path, workdir: Path, language: str | None = None) -> Watch
     watched.speech = text[:12000]
     watched.speech_note = note or ("" if watched.speech else "nobody speaks in the video")
     return watched
+
+
+def photo_type(data: bytes) -> str | None:
+    """The media type of a JPEG, PNG or WebP photo, judged by its first bytes, not by the file name."""
+    if data[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+async def look(path: Path, workdir: Path) -> Watched:
+    """A photo as one JPEG frame, its longer side at most PHOTO_SIDE pixels."""
+    if photo_type(path.read_bytes()[:16]) is None:
+        raise VideoError("the file is not a JPEG, PNG or WebP photo")
+    if not shutil.which("ffmpeg"):
+        raise VideoError("ffmpeg is not installed on this worker")
+    out = workdir / "photo.jpg"
+    code, _, err = await _run(
+        "ffmpeg", "-v", "error", "-y", "-i", str(path),
+        "-vf", f"scale=w='min({PHOTO_SIDE},iw)':h='min({PHOTO_SIDE},ih)':force_original_aspect_ratio=decrease",
+        "-frames:v", "1", "-q:v", "2", str(out), timeout=60)
+    if code != 0 or not out.exists():
+        raise VideoError("could not read the photo: " + err.decode("utf-8", "replace")[-200:])
+    return Watched(0.0, frames=[(0.0, out.read_bytes())], speech_note="a photo has no sound")

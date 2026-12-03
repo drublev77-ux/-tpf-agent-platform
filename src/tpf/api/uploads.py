@@ -1,5 +1,5 @@
-"""A video attached to a new order. The site sends the file in pieces small enough for the host's request
-limit; the pieces wait in the database until a worker has watched the video, then they are deleted.
+"""A video or a photo attached to a new order. The site sends the file in pieces small enough for the host's
+request limit; the pieces wait in the database until a worker has looked at the file, then they are deleted.
 
 Anyone can open the order form, so the limits here are what stands between the form and a full disk."""
 from __future__ import annotations
@@ -15,10 +15,17 @@ from pydantic import BaseModel, Field
 router = APIRouter(include_in_schema=False)
 
 MAX_SIZE = 50 * 1024 * 1024          # one video
+MAX_PHOTO_SIZE = 10 * 1024 * 1024    # one photo
 CHUNK = 3 * 1024 * 1024              # the host accepts request bodies up to 4.5 MB
 MAX_WAITING = 300 * 1024 * 1024      # all videos not yet watched, together
 PER_IP_HOUR = 4
-EXTENSIONS = (".mp4", ".mov", ".webm", ".m4v", ".mkv", ".3gp", ".avi")
+VIDEO_EXTENSIONS = (".mp4", ".mov", ".webm", ".m4v", ".mkv", ".3gp", ".avi")
+PHOTO_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
+EXTENSIONS = VIDEO_EXTENSIONS + PHOTO_EXTENSIONS
+
+
+def is_photo(filename: str) -> bool:
+    return filename.lower().endswith(PHOTO_EXTENSIONS)
 
 
 class UploadIn(BaseModel):
@@ -33,7 +40,9 @@ def _ip(request: Request) -> str:
 @router.post("/uploads", status_code=201)
 async def start_upload(body: UploadIn, request: Request) -> dict[str, Any]:
     if not body.filename.lower().endswith(EXTENSIONS):
-        raise HTTPException(415, "a video file is expected")
+        raise HTTPException(415, "a video or a photo (JPG, PNG, WebP) is expected")
+    if is_photo(body.filename) and body.size > MAX_PHOTO_SIZE:
+        raise HTTPException(422, "a photo may be up to 10 MB")
     pool = request.app.state.orch.pool
     # Uploads that were never attached to an order, or were abandoned half-way, do not stay.
     await pool.execute("DELETE FROM video_uploads WHERE order_id IS NULL AND created_at < now() - interval '1 hour'")
@@ -43,7 +52,7 @@ async def start_upload(body: UploadIn, request: Request) -> dict[str, Any]:
     waiting = await pool.fetchval(
         "SELECT coalesce(sum(size), 0) FROM video_uploads WHERE status IN ('uploading', 'complete')")
     if mine >= PER_IP_HOUR or waiting + body.size > MAX_WAITING:
-        raise HTTPException(429, "too many videos right now, try again later")
+        raise HTTPException(429, "too many files right now, try again later")
     token = secrets.token_urlsafe(24)
     upload_id = await pool.fetchval(
         "INSERT INTO video_uploads (token, filename, size, ip) VALUES ($1, $2, $3, $4) RETURNING id",
