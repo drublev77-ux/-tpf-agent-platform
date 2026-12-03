@@ -290,6 +290,9 @@ def index_page(lang: str, arts: list[dict], t: dict) -> str:
 
 def main() -> None:
     today = date.today().isoformat()
+    # An article keeps the date it was first published: an edit is not a new article.
+    known = {(a["lang"], a["num"]): a["date"] for arts in (json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
+             if (OUT / "manifest.json").is_file() else {}).values() for a in arts}
     by_lang: dict[str, list[dict]] = {}
     for f in sorted(ARTICLES.glob("article_*.md")):
         num = int(re.match(r"article_(\d+)_", f.name).group(1))
@@ -302,7 +305,7 @@ def main() -> None:
         if body.splitlines()[0].startswith("# "):
             body = "\n".join(body.splitlines()[1:])          # the H1 is the page's own, above the text
         a = dict(num=num, lang=lang, title=title, desc=meta_desc(md, title),
-                 slug=slug_from(md, title), date=today, html=md_to_html(body))
+                 slug=slug_from(md, title), date=known.get((lang, num), today), html=md_to_html(body))
         assert 80 <= len(a["desc"]) <= 260, (f.name, len(a["desc"]))
         assert re.fullmatch(r"[a-z0-9][a-z0-9-]{4,64}", a["slug"]), (f.name, a["slug"])
         assert a["html"].count("<h2>") >= 2, f.name
