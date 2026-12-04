@@ -7,6 +7,7 @@ Notifications go out after commit.
 from __future__ import annotations
 
 import json
+import re
 import logging
 import secrets
 from typing import Any
@@ -237,14 +238,17 @@ class Orchestrator:
         """The client's text and the order as the notifier should see it (with the letter's subject, button
         and footer), in the client's language. Only for a language outside i18n.CORE, and only with a translator."""
         lang = order["language"]
-        chrome = chrome_for("en")
-        texts = {"subject": chrome["subject"], "button": chrome["button"], "footer": chrome["footer"]}
-        already = i18n.detect(text, hint="") == lang       # an agent's question or spec is written in it already
-        if not already:
-            texts["text"] = text
-        out = await self.translator.translate(order["id"], lang, texts)       # type: ignore[union-attr]
+        tr = self.translator
+        chrome = await tr.translate(order["id"], lang, dict(chrome_for("en")))   # type: ignore[union-attr]
+        # Line by line: an agent's question is often in the client's language already while the template
+        # around it ("We need a few details for order #N:") is English; only the lines not in it are translated.
+        lines = text.split("\n")
+        todo = {f"l{i}": ln for i, ln in enumerate(lines) if re.search(r"[^\W\d_]", re.sub(r"https?://\S+", "", ln)) and i18n.detect(ln, hint="") != lang}
+        if todo:
+            out = await tr.translate(order["id"], lang, todo)   # type: ignore[union-attr]
+            lines = [out.get(f"l{i}", ln) for i, ln in enumerate(lines)]
         await self.ensure_portal_texts(order)
-        return (text if already else out["text"]), {**order, "_chrome": {k: out[k] for k in ("subject", "button", "footer")}}
+        return "\n".join(lines), {**order, "_chrome": {k: chrome[k] for k in ("subject", "button", "footer")}}
 
     async def ensure_portal_texts(self, order: dict[str, Any]) -> None:
         """Translate the order page once per language, so the page (served without the LLM) finds it cached."""
