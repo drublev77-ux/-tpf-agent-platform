@@ -42,3 +42,23 @@ def test_settings_pass_the_key_to_the_notifier():
                  notify_webhook_key="k1", email_provider="off")
     n = make_notifier(s)
     assert isinstance(n, WebhookNotifier) and n.key == "k1"
+
+
+async def test_a_failing_webhook_copy_never_fails_the_letter():
+    from tpf.notifications import ChainNotifier
+
+    class Ok:
+        def __init__(self): self.sent = []
+        async def to_client(self, order, text): self.sent.append(text)
+        async def to_operator(self, order, text): self.sent.append(text)
+
+    class Down:
+        async def to_client(self, order, text): raise RuntimeError("403")
+        async def to_operator(self, order, text): raise RuntimeError("403")
+
+    mail = Ok()
+    await ChainNotifier(mail, Down()).to_client({"id": 1}, "hi")          # no exception: no resend
+    assert mail.sent == ["hi"]
+    import pytest
+    with pytest.raises(RuntimeError):                                       # the letter itself failing still counts
+        await ChainNotifier(Down(), Ok()).to_client({"id": 1}, "hi")
