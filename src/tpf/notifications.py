@@ -123,14 +123,18 @@ class LogNotifier:
 
 
 class WebhookNotifier:
-    """POSTs {audience, order_id, email, channel, text} to one URL; route it on to e-mail or messengers."""
+    """POSTs {audience, order_id, email, channel, text} to one URL; route it on to e-mail or messengers.
 
-    def __init__(self, url: str) -> None:
+    With a key, every request carries it as the X-Api-Key header so the receiver can refuse anyone else."""
+
+    def __init__(self, url: str, key: str = "") -> None:
         self.url = url
+        self.key = key
 
     async def _post(self, audience: str, order: dict[str, Any], text: str) -> None:
+        headers = {"X-Api-Key": self.key} if self.key else {}
         async with httpx.AsyncClient(timeout=15) as client:
-            r = await client.post(self.url, json={
+            r = await client.post(self.url, headers=headers, json={
                 "audience": audience, "order_id": order["id"], "email": order["client_email"],
                 "channel": order["channel"], "language": order["language"], "text": text,
             })
@@ -260,7 +264,7 @@ def make_notifier(settings: Settings) -> Notifier:
     if settings.email_enabled:
         parts.append(EmailNotifier(settings))
     if settings.notifier == "webhook" and settings.notify_webhook_url:
-        parts.append(WebhookNotifier(settings.notify_webhook_url))
+        parts.append(WebhookNotifier(settings.notify_webhook_url, settings.notify_webhook_key))
     if len(parts) == 1:
         return parts[0]              # one channel: no wrapper, so isinstance checks stay honest
     if parts:

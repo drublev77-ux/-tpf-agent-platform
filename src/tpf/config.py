@@ -113,6 +113,9 @@ class Settings(BaseSettings):
     notifier: str = "webhook" if os.getenv("VERCEL") else "log"  # log | webhook
     notify_webhook_url: str = ("https://superagent-26a7b007.base44.app/functions/tpfLeadWebhook"
                                if os.getenv("VERCEL") else "")
+    # Sent as the X-Api-Key header with every webhook notification, so the receiver (the studio's n8n) can reject
+    # anyone else who finds the address. Empty = no header.
+    notify_webhook_key: str = ""
     public_base_url: str = "http://localhost:8000"
     # E-mail over an HTTPS API (Railway blocks outbound SMTP): off | resend | brevo
     email_provider: str = "off"
