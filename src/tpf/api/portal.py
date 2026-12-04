@@ -2,7 +2,8 @@
 
 The client sees the status, the conversation, the spec and estimate, payment and staging links,
 and acts on the order: answer questions, approve or reject the estimate, accept the work or ask
-for changes. Server-rendered HTML, no JavaScript, in the client's language (ru / en / zh).
+for changes. Server-rendered HTML, no JavaScript, in the client's language: ru / en / zh written by hand, any other
+language translated once by the worker (tpf.i18n) and read here from the cache, English until it is there.
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from tpf.notifications import portal_url  # noqa: F401  (re-exported)
 import asyncpg
 
+from tpf import i18n
 from tpf.orchestrator import queue
 from tpf.orchestrator.states import Ev, State, TransitionError
 from tpf.config import get_settings
@@ -105,6 +107,25 @@ ERR = {
     "zh": {"state": "当前无法执行此操作", "comment": "请说明需要修改的内容", "empty": "消息为空",
            "gh": "GitHub 用户名无效", "token": "Telegram 未接受此令牌；请从 @BotFather 重新复制", "key": "支付服务商未接受这些密钥；请核对商店标识并重新复制密钥", "busy": "上一个请求仍在处理中", "hook": "此地址无法使用：必须是以 https:// 开头的公开地址", "hook_test": "您的地址未接收测试事件"},
 }
+def portal_texts_en() -> dict[str, str]:
+    """Every English string of the page as one flat dict: what the worker translates for a new language."""
+    return ({f"t.{k}": v for k, v in T["en"].items()} | {f"s.{k}": v for k, v in STATUS["en"].items()}
+            | {f"d.{k}": v for k, v in DONE["en"].items()} | {f"e.{k}": v for k, v in ERR["en"].items()})
+
+
+async def page_texts(pool: Any, lang: str) -> tuple[str, dict[str, str], dict[str, str], dict[str, str], dict[str, str]]:
+    """(html lang, T, STATUS, DONE, ERR) for the order's language."""
+    if lang in T:
+        return lang, T[lang], STATUS[lang], DONE[lang], ERR[lang]
+    got = await i18n.cached(pool, lang, portal_texts_en()) if i18n.normalize(lang) else None
+    if not got:
+        return "en", T["en"], STATUS["en"], DONE["en"], ERR["en"]
+    flat = i18n._checked(portal_texts_en(), got)
+    part = lambda p: {k[2:]: v for k, v in flat.items() if k.startswith(p)}  # noqa: E731
+    return lang, part("t."), part("s."), part("d."), part("e.")
+
+
+
 GH_USER = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
 
 CSS = """
@@ -148,8 +169,8 @@ def _form(action: str, token: str, inner: str) -> str:
 async def portal(order_id: int, request: Request, t: str = "", done: str = "", err: str = "") -> HTMLResponse:
     order = await _load(request, order_id, t)
     o = request.app.state.orch
-    lang = order["language"] if order["language"] in T else "en"
-    tr, st = T[lang], order["state"]
+    lang, tr, status_names, done_names, err_names = await page_texts(o.pool, order["language"])
+    st = order["state"]
     spec = await o.latest_artifact(order_id, "spec")
     estimate = await o.latest_artifact(order_id, "estimate")
     messages = await o.messages(order_id)
@@ -159,9 +180,9 @@ async def portal(order_id: int, request: Request, t: str = "", done: str = "", e
     parts: list[str] = []
 
     if done:
-        parts.append(f'<section class="notice" role="status">{escape(tr["done"].format(what=DONE[lang].get(done, done)))}</section>')
+        parts.append(f'<section class="notice" role="status">{escape(tr["done"].format(what=done_names.get(done, done)))}</section>')
     if err:
-        parts.append(f'<section class="error" role="alert">{escape(tr["err"].format(why=ERR[lang].get(err, err)))}</section>')
+        parts.append(f'<section class="error" role="alert">{escape(tr["err"].format(why=err_names.get(err, err)))}</section>')
 
     # --- what the client can do right now ---
     if st == State.AWAITING_CLIENT_INFO:
@@ -252,7 +273,7 @@ async def portal(order_id: int, request: Request, t: str = "", done: str = "", e
             f'{m["created_at"]:%Y-%m-%d %H:%M}</div>{escape(m["text"])}</div>' for m in messages)
         parts.append(f'<section><h2>{tr["conversation"]}</h2>{msgs}</section>')
 
-    status = STATUS[lang].get(st, st)
+    status = status_names.get(st, st)
     html = (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
             f'<title>{escape(tr["title"].format(id=order_id))} — TPF Technology</title><style>{CSS}</style></head><body><main>'

@@ -16,6 +16,7 @@ from pydantic import BaseModel, EmailStr, Field
 
 from tpf.notifications import portal_url
 from tpf.api import apps, uploads
+from tpf import i18n
 from tpf.config import get_settings
 from tpf.db import create_pool
 from tpf.notifications import make_notifier
@@ -54,7 +55,7 @@ class OrderIn(BaseModel):
     client_email: EmailStr
     request_text: str = Field(min_length=10, max_length=20_000)
     channel: Literal["site", "telegram", "whatsapp", "wechat", "email", "crm"] = "site"
-    language: Literal["ru", "en", "zh"] = "ru"
+    language: str = Field(default="ru", max_length=12)   # the page the form was on; the request text decides (i18n.detect)
     currency: Literal["EUR", "USD"] | None = None   # the client's choice on the form; empty: the studio's default
     video: VideoRef | None = None      # a finished upload (see uploads.py) to watch before the analyst starts
 
@@ -118,7 +119,9 @@ async def create_order(body: OrderIn, request: Request) -> dict[str, Any]:
         if not await uploads.claim(orch(request).pool, body.video.id, body.video.token):
             raise HTTPException(422, "the video upload is not finished or not found")
         video = body.video.id
-    order, token = await orch(request).create_order(**body.model_dump(exclude={"video"}), video_upload=video)
+    fields = body.model_dump(exclude={"video"})
+    fields["language"] = i18n.detect(body.request_text, hint=body.language)   # a client may write in any language
+    order, token = await orch(request).create_order(**fields, video_upload=video)
     return {"order": public(order), "client_token": token,
             "portal_url": portal_url(get_settings().public_base_url, order["id"], token)}
 

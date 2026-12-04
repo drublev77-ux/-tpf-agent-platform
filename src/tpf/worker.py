@@ -13,6 +13,7 @@ from tpf.agents import HANDLERS, SIDE_TASKS
 from tpf.agents.base import Ctx
 from tpf.config import Settings, get_settings
 from tpf.db import create_pool
+from tpf.i18n import Translator
 from tpf.llm.gateway import AnthropicGateway, Budget, BudgetExceeded, LLMGateway
 from tpf.notifications import make_notifier
 from tpf.orchestrator import queue
@@ -146,6 +147,19 @@ class Worker:
                     pass
 
 
+async def flush_notices_forever(orch: Orchestrator, stopping: asyncio.Event, every: float = 30) -> None:
+    """Send, in the client's language, the texts the API could not translate itself (no LLM there)."""
+    while not stopping.is_set():
+        try:
+            await orch.flush_notices()
+        except Exception:  # noqa: BLE001 — the next round tries again
+            log.exception("client notices: round failed")
+        try:
+            await asyncio.wait_for(stopping.wait(), timeout=every)
+        except asyncio.TimeoutError:
+            pass
+
+
 async def main() -> None:
     # stdout, so hosting dashboards (Railway) do not flag every info line as an error
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", stream=sys.stdout)
@@ -164,6 +178,7 @@ async def main() -> None:
     pool = await create_pool()
     orch = Orchestrator(pool, settings, make_notifier(settings))
     llm = AnthropicGateway(settings, Budget(pool, settings))
+    orch.translator = Translator(pool, llm)      # clients in languages without hand-written texts
     worker = Worker(
         pool=pool, settings=settings, orch=orch, llm=llm, sandbox=make_sandbox(settings),
         deployer=VercelDeployer(settings) if settings.vercel_token else None,
@@ -194,6 +209,7 @@ async def main() -> None:
     loops.append(asyncio.create_task(ai_relay.run_forever(pool, settings, worker.stopping)))  # applications' questions to the model
     loops.append(asyncio.create_task(ticker.run_forever(pool, settings, worker.stopping)))   # applications' scheduled work
     loops.append(asyncio.create_task(reminders.run_forever(orch, worker.stopping)))          # orders that wait for their client
+    loops.append(asyncio.create_task(flush_notices_forever(orch, worker.stopping)))          # letters the API left for translation
     loops.append(asyncio.create_task(indexnow.run_forever(pool, settings, worker.stopping)))  # the studio site's changed pages, to search engines
     try:
         # A redeploy gives the process seconds, an agent call takes minutes: do not wait for tasks in

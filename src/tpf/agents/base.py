@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from tpf import i18n
 from tpf.config import Settings
 from tpf.llm.gateway import LLMGateway
 from tpf.orchestrator.service import Orchestrator
@@ -12,7 +13,7 @@ from tpf.tools.deploy import Deployer
 from tpf.tools.github import GitHubPublisher
 from tpf.tools.sandbox import Sandbox
 
-LANGUAGE_NAMES = {"ru": "Russian", "en": "English", "zh": "Simplified Chinese"}
+LANGUAGE_NAMES = {"ru": "Russian", "en": "English", "zh": "Simplified Chinese"}   # see tpf.i18n.NAMES for the rest
 
 
 @dataclass
@@ -52,7 +53,7 @@ class Ctx:
 
     @property
     def client_language(self) -> str:
-        return LANGUAGE_NAMES.get(self.order["language"], "English")
+        return i18n.name(self.order["language"])
 
 
 def conversation(messages: list[dict[str, Any]]) -> str:

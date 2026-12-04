@@ -137,7 +137,10 @@ async def run(ctx: Ctx) -> Outcome:
         await ctx.orch.add_message(ctx.order_id, "in", text)
     else:
         heads = PHOTO_HEAD if photo else HEAD
-        await ctx.orch.add_message(ctx.order_id, "out", heads.get(ctx.order["language"], heads["en"])[5])
+        note = heads.get(ctx.order["language"], heads["en"])[5]
+        if ctx.orch.needs_translation(ctx.order) and ctx.orch.translator is not None:
+            note, _ = await ctx.orch.localize(ctx.order, note)
+        await ctx.orch.add_message(ctx.order_id, "out", note)
     await pool.execute("DELETE FROM video_chunks WHERE upload_id = $1", upload_id)        # the file is not kept
     await pool.execute("UPDATE video_uploads SET status = $2 WHERE id = $1", upload_id, status)
     return Outcome(Ev.INTAKE_ACCEPTED, data={"video": status})
