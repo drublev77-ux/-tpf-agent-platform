@@ -6,14 +6,16 @@ Notifications go out after commit.
 """
 from __future__ import annotations
 
+import json
 import logging
 import secrets
 from typing import Any
 
 import asyncpg
 
+from tpf import i18n
 from tpf.config import Settings
-from tpf.notifications import Notifier, render
+from tpf.notifications import Notifier, chrome_for, render
 from tpf.orchestrator import queue
 from tpf.orchestrator.states import TASK_FOR_STATE, Ev, State, Transition, apply
 
@@ -25,6 +27,8 @@ class Orchestrator:
         self.pool = pool
         self.settings = settings
         self.notifier = notifier
+        # Set by the worker, which has the LLM: translates client texts for languages without hand-written ones.
+        self.translator: i18n.Translator | None = None
 
     # --- orders -----------------------------------------------------------------------------
 
@@ -60,7 +64,7 @@ class Orchestrator:
         try:
             text = render("received", order["language"], order["id"], "")
             if text:
-                await self.notifier.to_client(order, text)
+                await self._to_client(order, text, store=False)
             await self.notifier.to_operator(
                 order, f"Новый заказ #{order['id']} от {order['client_name']} <{order['client_email']}> "
                        f"({order['channel']}, {order['language']}):\n{order['request_text'][:1500]}")
@@ -221,11 +225,68 @@ class Orchestrator:
         return True
 
     async def notify_client(self, order: dict[str, Any], text: str) -> None:
-        await self.add_message(order["id"], "out", text)
         try:
-            await self.notifier.to_client(order, text)
+            await self._to_client(order, text, store=True)
         except Exception:
             log.exception("notification failed for order %s", order["id"])
+
+    def needs_translation(self, order: dict[str, Any]) -> bool:
+        return (order.get("language") or "en") not in i18n.CORE
+
+    async def localize(self, order: dict[str, Any], text: str) -> tuple[str, dict[str, Any]]:
+        """The client's text and the order as the notifier should see it (with the letter's subject, button
+        and footer), in the client's language. Only for a language outside i18n.CORE, and only with a translator."""
+        lang = order["language"]
+        chrome = chrome_for("en")
+        texts = {"subject": chrome["subject"], "button": chrome["button"], "footer": chrome["footer"]}
+        already = i18n.detect(text, hint="") == lang       # an agent's question or spec is written in it already
+        if not already:
+            texts["text"] = text
+        out = await self.translator.translate(order["id"], lang, texts)       # type: ignore[union-attr]
+        await self.ensure_portal_texts(order)
+        return (text if already else out["text"]), {**order, "_chrome": {k: out[k] for k in ("subject", "button", "footer")}}
+
+    async def ensure_portal_texts(self, order: dict[str, Any]) -> None:
+        """Translate the order page once per language, so the page (served without the LLM) finds it cached."""
+        from tpf.api.portal import portal_texts_en   # the page's own strings; imported late (api imports us)
+        await self.translator.translate(order["id"], order["language"], portal_texts_en(), max_tokens=16000)  # type: ignore[union-attr]
+
+    async def flush_notices(self) -> int:
+        """Send the client texts the API left for a translator (oldest first). Each is taken off the list before it
+        is sent, so two workers never send one twice; one that fails goes back for the next round."""
+        sent = 0
+        while True:
+            row = await self.pool.fetchrow(
+                "DELETE FROM app_settings WHERE key = (SELECT key FROM app_settings WHERE key LIKE 'pending_notice:%' "
+                "ORDER BY updated_at, key LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING key, value")
+            if row is None:
+                return sent
+            notice = json.loads(row["value"])
+            try:
+                order = await self.get_order(int(row["key"].split(":")[1]))
+                await self._to_client(order, notice["text"], store=bool(notice.get("store", True)))
+                sent += 1
+            except KeyError:
+                continue                     # the order is gone
+            except Exception:
+                log.exception("client notice %s not sent; trying again later", row["key"])
+                await self.pool.execute("INSERT INTO app_settings (key, value) VALUES ($1, $2) ON CONFLICT DO NOTHING",
+                                        row["key"], row["value"])
+                return sent
+
+    async def _to_client(self, order: dict[str, Any], text: str, *, store: bool) -> None:
+        """Store and send a text to the client in their language. A language without hand-written texts needs the
+        translator; a process without it (the API) leaves the text to a worker, which sends it translated."""
+        if self.needs_translation(order):
+            if self.translator is None:   # kept for the worker, which sends it within a minute (flush_notices)
+                await self.pool.execute(
+                    "INSERT INTO app_settings (key, value) VALUES ($1, $2)",
+                    f"pending_notice:{order['id']}:{secrets.token_hex(8)}", json.dumps({"text": text, "store": store}))
+                return
+            text, order = await self.localize(order, text)
+        if store:
+            await self.add_message(order["id"], "out", text)
+        await self.notifier.to_client(order, text)
 
     async def notify_operator(self, order: dict[str, Any], text: str) -> None:
         try:
@@ -242,7 +303,6 @@ class Orchestrator:
                 return
             text = render(tr.to_state, order["language"], order["id"], details)
             if text:
-                await self.add_message(order["id"], "out", text)
-                await self.notifier.to_client(order, text)
+                await self._to_client(order, text, store=True)
         except Exception:  # a failed notification must never roll back or block the order
             log.exception("notification failed for order %s", order["id"])

@@ -10,6 +10,7 @@ dependencies = [
   "httpx>=0.27",
   "pydantic[email]>=2.6",
   "pydantic-settings>=2.2",
+  "langdetect>=1.0.9",          # the language a client writes in (tpf.i18n.detect)
 ]
 
 [project.optional-dependencies]

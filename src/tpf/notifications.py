@@ -155,12 +155,18 @@ def _linkify(text: str) -> str:
     return html.replace("\n", "<br>")
 
 
-def email_html(text: str, language: str, link: str | None) -> str:
+def chrome_for(language: str) -> dict[str, str]:
+    """Subject, button and footer of a client letter; English for a language without hand-written texts."""
     lang = language if language in BUTTON else "en"
+    return {"subject": SUBJECT[lang], "button": BUTTON[lang], "footer": FOOTER[lang]}
+
+
+def email_html(text: str, language: str, link: str | None, chrome: dict[str, str] | None = None) -> str:
+    c = chrome or chrome_for(language)
     button = (
         f'<p style="margin:28px 0"><a href="{escape(link)}" style="background:#7c5cff;color:#fff;'
-        f'padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600">{BUTTON[lang]}</a></p>'
-        f'<p style="color:#8a8f98;font-size:12px">{FOOTER[lang]}</p>'
+        f'padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600">{escape(c["button"])}</a></p>'
+        f'<p style="color:#8a8f98;font-size:12px">{escape(c["footer"])}</p>'
     ) if link else ""
     return (
         '<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;'
@@ -230,10 +236,11 @@ class EmailNotifier:
 
     async def to_client(self, order: dict[str, Any], text: str) -> None:
         lang = order.get("language") or "en"
+        chrome = order.get("_chrome") or chrome_for(lang)     # translated by the orchestrator for other languages
         link = portal_url(self.s.public_base_url, order["id"], order["client_token"]) if order.get("client_token") else None
-        plain = f"{text}\n\n{BUTTON.get(lang, BUTTON['en'])}: {link}" if link else text
-        await self.send(order["client_email"], SUBJECT.get(lang, SUBJECT["en"]).format(id=order["id"]),
-                        plain, email_html(text, lang, link))
+        plain = f"{text}\n\n{chrome['button']}: {link}" if link else text
+        await self.send(order["client_email"], chrome["subject"].format(id=order["id"]),
+                        plain, email_html(text, lang, link, chrome))
 
     async def to_operator(self, order: dict[str, Any], text: str) -> None:
         log.warning("→ operator (order %s): %s", order["id"], text)

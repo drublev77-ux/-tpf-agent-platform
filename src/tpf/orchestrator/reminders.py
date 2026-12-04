@@ -69,8 +69,11 @@ async def remind_due(orch: Orchestrator) -> list[int]:
         text = texts.get(order["language"], texts["en"]).format(id=order["id"])
         if number == len(days):
             text += " " + REMINDER_LAST.get(order["language"], REMINDER_LAST["en"])
+        to = order
+        if orch.needs_translation(order) and orch.translator is not None:
+            text, to = await orch.localize(order, text)
         try:
-            await orch.notifier.to_client(order, text)
+            await orch.notifier.to_client(to, text)
         except Exception as e:  # noqa: BLE001 — the mail service refused; the journal says so and the next day tries again
             log.exception("reminder round failed: order %s, reminder %s was not sent", order["id"], number)
             async with orch.pool.acquire() as conn:
