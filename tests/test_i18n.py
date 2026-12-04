@@ -119,3 +119,17 @@ async def test_the_analyst_writes_to_a_german_client_and_the_letter_is_german(en
     assert estimate_letters
     stored = [m["text"] for m in await env.orch.messages(order["id"]) if m["direction"] == "out"]
     assert stored and all(t.startswith("[de] ") for t in stored)
+
+
+async def test_only_the_english_lines_of_a_mixed_letter_are_translated_and_the_subject_stays_one(env):
+    fake_translations(env.llm)
+    env.orch.translator = i18n.Translator(env.pool, env.llm)
+    env.orch.notifier = Capture()
+    order, _ = await env.orch.create_order(client_name="Lena", client_email="lena@example.com",
+                                           request_text=GERMAN, language="de")
+    question = "- Wie heißt Ihre Bäckerei genau, so wie der Name auf der Webseite stehen soll?"
+    text, o1 = await env.orch.localize(order, f"We need a few details for order #{order['id']}:\n{question}\nhttps://x.example/a")
+    head, body, link = text.split("\n")
+    assert head.startswith("[de] We need") and body == question and link == "https://x.example/a"
+    _, o2 = await env.orch.localize(order, "Your estimate is ready.")
+    assert o1["_chrome"] == o2["_chrome"]                        # one subject, button and footer per language
