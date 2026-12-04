@@ -257,13 +257,26 @@ class ChainNotifier:
     def __init__(self, *notifiers: Notifier) -> None:
         self._notifiers = notifiers
 
+    async def _each(self, method: str, order: dict[str, Any], text: str) -> None:
+        """Every channel gets its turn. Only the first (the letter itself) may fail the call: a copy for the lead
+        pipeline that fails is logged, so the caller never sends the client the same letter again to retry it."""
+        first_error: Exception | None = None
+        for i, n in enumerate(self._notifiers):
+            try:
+                await getattr(n, method)(order, text)
+            except Exception as e:  # noqa: BLE001
+                if i == 0:
+                    first_error = e
+                else:
+                    log.warning("%s: %s for order %s failed: %s", type(n).__name__, method, order.get("id"), e)
+        if first_error is not None:
+            raise first_error
+
     async def to_client(self, order: dict[str, Any], text: str) -> None:
-        for n in self._notifiers:
-            await n.to_client(order, text)
+        await self._each("to_client", order, text)
 
     async def to_operator(self, order: dict[str, Any], text: str) -> None:
-        for n in self._notifiers:
-            await n.to_operator(order, text)
+        await self._each("to_operator", order, text)
 
 
 def make_notifier(settings: Settings) -> Notifier:
