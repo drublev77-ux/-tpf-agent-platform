@@ -499,11 +499,11 @@ def build(lang: str, slug: str, prices: list[dict], cases: list[dict]) -> str:
 <p class="note">{esc(ui["price_note"])}</p>
 <h2>{esc(ui["includes_h"])}</h2>
 <ul class="inc">{"".join(f"<li>{esc(x)}</li>" for x in c["includes"])}</ul>
-<h2>{esc(ui["how_h"])}</h2>
+<h2 id="process">{esc(ui["how_h"])}</h2>
 <ol class="steps">{"".join(f"<li>{esc(x)}</li>" for x in ui["steps"])}</ol>
 <h2>{esc(ui["other_h"])}</h2>
 <div class="other">{other}</div>
-<div class="cta"><h2 style="margin-top:0">{esc(ui["cta_h"])}</h2><p>{esc(ui["cta_lead"])}</p>
+<div class="cta" id="request"><h2 style="margin-top:0">{esc(ui["cta_h"])}</h2><p>{esc(ui["cta_lead"])}</p>
 <a class="btn" href="/{lang}#contact">{esc(ui["cta"])}</a> &nbsp; <a href="mailto:orders@tpf-technology.com">orders@tpf-technology.com</a></div>
 </main>
 <footer><span>{esc(ui["footer"])}</span><a href="/privacy">{esc(ui["privacy"])}</a></footer>
