@@ -245,7 +245,7 @@ async def redeploy_order(order_id: int, body: OperatorNote, request: Request) ->
             task_id = await queue.enqueue(conn, order_id, "redeploy_production", {"note": body.note})
     except asyncpg.UniqueViolationError:
         raise HTTPException(409, "another task of this order is still running") from None
-    await o.log(order["id"], "redeploy_requested", "operator", {"note": body.note[:500]}, kind="operator")
+    await o.log(order_id, "redeploy_requested", "operator", {"note": body.note[:500]}, kind="operator")
     return {"task": task_id}
 
 
@@ -253,7 +253,7 @@ async def redeploy_order(order_id: int, body: OperatorNote, request: Request) ->
 async def raise_budget(order_id: int, request: Request, add_tokens: int = 500_000) -> dict[str, Any]:
     o = orch(request)
     await o.pool.execute("UPDATE orders SET token_budget = token_budget + $2 WHERE id = $1", order_id, add_tokens)
-    await o.log(order["id"], "budget_raised", "operator", {"add_tokens": add_tokens}, kind="system")
+    await o.log(order_id, "budget_raised", "operator", {"add_tokens": add_tokens}, kind="system")
     return public(await o.get_order(order_id))
 
 
