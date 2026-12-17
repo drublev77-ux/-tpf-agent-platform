@@ -25,9 +25,52 @@ OUT = SITE / "blog"
 BASE = "https://tpf-technology.com"
 OG = {"ru": "ru_RU", "en": "en_US", "nl": "nl_NL"}
 UI = {  # the few interface words a blog page needs beyond the article itself
-    "ru": dict(blog="Блог", home="Главная", read="Читать →", other_h="Другие статьи"),
-    "en": dict(blog="Blog", home="Home", read="Read →", other_h="More articles"),
-    "nl": dict(blog="Blog", home="Home", read="Lees →", other_h="Meer artikelen"),
+    "ru": dict(blog="Блог", home="Главная", read="Читать →", other_h="Другие статьи",
+               cta_h="Нужно применить это к вашему процессу?",
+               cta_body="Пришлите один обезличенный пример того, как задача решается сейчас. Мы определим релевантный объём, зависимости и следующий шаг до любой оплаты.",
+               cta_primary="Получить смету", cta_secondary="Как проходит работа"),
+    "en": dict(blog="Blog", home="Home", read="Read →", other_h="More articles",
+               cta_h="Want this mapped to your business process?",
+               cta_body="Send us one anonymised example of how the task works today. We will identify the relevant scope, dependencies and next step before asking for payment.",
+               cta_primary="Get a scoped estimate", cta_secondary="See how acceptance works"),
+    "nl": dict(blog="Blog", home="Home", read="Lees →", other_h="Meer artikelen",
+               cta_h="Wilt u dit op uw eigen proces toepassen?",
+               cta_body="Stuur één geanonimiseerd voorbeeld van hoe de taak nu verloopt. Wij bepalen de relevante scope, afhankelijkheden en de volgende stap voordat u iets betaalt.",
+               cta_primary="Vraag een gespecificeerde offerte aan", cta_secondary="Bekijk hoe acceptatie werkt"),
+}
+
+# Every published article has one deliberate next step; a new article cannot be built until its target is chosen.
+CTA_TARGETS = {
+    ("ru", "skolko-stoit-razrabotka-sayta-pod-klyuch-2026-godu"): "websites",
+    ("ru", "razrabotka-telegram-mini-app-dlya-biznesa"): "telegram-bots",
+    ("ru", "vybrat-veb-studiyu-dlya-razrabotki-sayta-prilozheniya"): "websites",
+    ("ru", "avtomatizatsiya-biznesa-ii"): "mvp-ai",
+    ("ru", "razrabotka-internet-magazina-pod-klyuch-2026-godu"): "online-shops",
+    ("ru", "chek-list"): "websites",
+    ("ru", "telegram-bot-dlya-zapisi-klientov"): "telegram-bots",
+    ("ru", "zakazat-prodayushchiy-lending"): "websites",
+    ("ru", "skolko-stoit-internet-magazin-2026-godu"): "online-shops",
+    ("ru", "avtomatizatsiya-biznes-protsessov"): "mvp-ai",
+    ("ru", "pwa-sayt"): "web-apps",
+    ("ru", "skorost-sayta"): "websites",
+    ("ru", "site-for-business-in-netherlands"): "websites",
+    ("ru", "telegram-bot-ili-prilozhenie-chto-vybrat"): "telegram-bots",
+    ("ru", "integratsiya-internet-magazina-s-crm-uchetom-n8n"): "crm-integration",
+    ("en", "custom-web-application-development-small-business"): "web-apps",
+    ("en", "how-much-does-a-website-cost-development-2026"): "websites",
+    ("en", "why-you-need-telegram-bot-business"): "telegram-bots",
+    ("en", "web-application-development-cost-guide"): "web-apps",
+    ("en", "online-shop-crm-integration"): "crm-integration",
+    ("en", "custom-ecommerce-development-2026-shopify-cms-custom"): "online-shops",
+    ("en", "ai-agents-small-business-automation"): "mvp-ai",
+    ("en", "custom-landing-page-vs-builders"): "websites",
+    ("en", "ai-agents-crm-erp-integration-smb"): "mvp-ai",
+    ("en", "hire-telegram-bot-developer-checklist-guide"): "telegram-bots",
+    ("en", "multi-agent-workflows-ai-automation-small-business"): "mvp-ai",
+    ("nl", "webapplicatie-laten-maken-kosten"): "web-apps",
+    ("nl", "webshop-laten-maken-kosten-2026"): "online-shops",
+    ("nl", "bedrijfsprocessen-automatiseren-met-ai"): "mvp-ai",
+    ("nl", "website-laten-maken-mkb-conversieregels"): "websites",
 }
 
 TRANSLIT = {"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e", "ж": "zh", "з": "z", "и": "i",
@@ -67,7 +110,7 @@ def md_to_html(md: str) -> str:
             rows = []
             while i < len(lines) and lines[i].strip().startswith("|"):
                 cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
-                if not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                if not all(re.fullmatch(r":?-+:?") for c in cells):
                     rows.append([inline(c) for c in cells])
                 i += 1
             if rows:
@@ -172,6 +215,11 @@ blockquote{margin:0 0 14px;padding:10px 18px;border-left:3px solid var(--accent)
 table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:15px}th,td{border:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top}
 th{color:var(--ink);background:#0C1319}td{color:var(--soft)}
 .meta{font-size:14px;color:var(--muted);margin:0 0 8px}
+.article-cta{margin:48px 0;padding:28px;border:1px solid var(--line2);border-radius:20px;background:#0C1319}
+.article-cta h2{margin:0 0 12px}.article-cta p{max-width:62ch}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.cta-actions .primary{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--accent);color:#04161A;font-weight:700;text-decoration:none}
+.cta-actions .secondary{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);text-decoration:none}
 hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 .back{display:inline-block;margin-top:24px;color:var(--accent)}
 .index{list-style:none;padding:0;margin:0}.index li{border:1px solid var(--line2);border-radius:16px;padding:20px 22px;margin:14px 0}
@@ -237,6 +285,16 @@ def shell(lang: str, title: str, desc: str, url: str, ld: str, body: str, t: dic
 </html>"""
 
 
+def article_cta(lang: str, slug: str, t: dict) -> str:
+    target = CTA_TARGETS[(lang, slug)]
+    return f"""<section class="article-cta" aria-labelledby="article-cta-title">
+<h2 id="article-cta-title">{inline(t["cta_h"])}</h2>
+<p>{inline(t["cta_body"])}</p>
+<div class="cta-actions"><a class="primary" href="/{lang}/{target}#request">{inline(t["cta_primary"])}</a>
+<a class="secondary" href="/{lang}/{target}#process">{inline(t["cta_secondary"])}</a></div>
+</section>"""
+
+
 def article_page(a: dict, lang: str, others: list[dict], t: dict) -> str:
     url = f"{BASE}/{lang}/blog/{a['slug']}"
     title = a["title"] if len(a["title"]) <= 74 else a["title"][:71].rstrip(" ,") + "…"
@@ -254,7 +312,7 @@ def article_page(a: dict, lang: str, others: list[dict], t: dict) -> str:
     crumbs = f'<p class="crumbs"><a href="/{lang}">{t["home"]}</a> / <a href="/{lang}/blog">{t["blog"]}</a></p>'
     h1 = f"<h1>{inline(a['title'])}</h1>"
     stamp = f'<p class="meta">{a["date"]}</p>'
-    body = f"{crumbs}\n{h1}\n{stamp}\n{a['html']}"
+    body = f"{crumbs}\n{h1}\n{stamp}\n{a['html']}\n{article_cta(lang, a['slug'], t)}"
     if others:
         more = "".join(f'<li><a href="/{lang}/blog/{o["slug"]}">{inline(o["title"])}</a><p>{html.escape(o["desc"][:140], quote=False)}</p></li>'
                        for o in others[:3])
