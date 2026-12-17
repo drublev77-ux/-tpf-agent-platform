@@ -110,7 +110,7 @@ def md_to_html(md: str) -> str:
             rows = []
             while i < len(lines) and lines[i].strip().startswith("|"):
                 cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
-                if not all(re.fullmatch(r":?-+:?") for c in cells):
+                if not all(re.fullmatch(r":?-+:?", c) for c in cells):
                     rows.append([inline(c) for c in cells])
                 i += 1
             if rows:
