@@ -50,6 +50,16 @@ class VideoRef(BaseModel):
     token: str = Field(max_length=100)
 
 
+class AttributionIn(BaseModel):
+    page: str = Field(default="", max_length=500)
+    referrer: str = Field(default="", max_length=500)
+    source: str = Field(default="", max_length=200)
+    medium: str = Field(default="", max_length=200)
+    campaign: str = Field(default="", max_length=200)
+    content: str = Field(default="", max_length=200)
+    term: str = Field(default="", max_length=200)
+
+
 class OrderIn(BaseModel):
     client_name: str = Field(min_length=1, max_length=200)
     client_email: EmailStr
@@ -58,6 +68,7 @@ class OrderIn(BaseModel):
     language: str = Field(default="ru", max_length=12)   # the page the form was on; the request text decides (i18n.detect)
     currency: Literal["EUR", "USD"] | None = None   # the client's choice on the form; empty: the studio's default
     video: VideoRef | None = None      # a finished upload (see uploads.py) to watch before the analyst starts
+    attribution: AttributionIn | None = None
 
 
 class MessageIn(BaseModel):
@@ -234,7 +245,7 @@ async def redeploy_order(order_id: int, body: OperatorNote, request: Request) ->
             task_id = await queue.enqueue(conn, order_id, "redeploy_production", {"note": body.note})
     except asyncpg.UniqueViolationError:
         raise HTTPException(409, "another task of this order is still running") from None
-    await o.log(order_id, "redeploy_requested", "operator", {"note": body.note[:500]}, kind="operator")
+    await o.log(order["id"], "redeploy_requested", "operator", {"note": body.note[:500]}, kind="operator")
     return {"task": task_id}
 
 
@@ -242,7 +253,7 @@ async def redeploy_order(order_id: int, body: OperatorNote, request: Request) ->
 async def raise_budget(order_id: int, request: Request, add_tokens: int = 500_000) -> dict[str, Any]:
     o = orch(request)
     await o.pool.execute("UPDATE orders SET token_budget = token_budget + $2 WHERE id = $1", order_id, add_tokens)
-    await o.log(order_id, "budget_raised", "operator", {"add_tokens": add_tokens}, kind="system")
+    await o.log(order["id"], "budget_raised", "operator", {"add_tokens": add_tokens}, kind="system")
     return public(await o.get_order(order_id))
 
 
@@ -520,7 +531,11 @@ async def case_zerno() -> FileResponse:
 SITE_ASSETS = {"apple-touch-icon.png": "image/png", "apple-touch-icon-precomposed.png": "image/png", "icon-192.png": "image/png",
                "icon-512.png": "image/png", "favicon.png": "image/png", "favicon.ico": "image/png",
                "manifest.webmanifest": "application/manifest+json", "consent.js": "text/javascript; charset=utf-8", "case-gge.jpg": "image/jpeg", "case-brigada.jpg": "image/jpeg", "case-mastera.jpg": "image/jpeg", "case-glina-shop.jpg": "image/jpeg", "case-glina-app.jpg": "image/jpeg", "case-glina-bot.jpg": "image/jpeg", "case-yoga.jpg": "image/jpeg",
-               "demo-mug-1.jpg": "image/jpeg", "demo-mug-2.jpg": "image/jpeg", "demo-plate-1.jpg": "image/jpeg", "demo-plate-2.jpg": "image/jpeg", "demo-vase-1.jpg": "image/jpeg", "demo-vase-2.jpg": "image/jpeg"}
+               "demo-mug-1.jpg": "image/jpeg", "demo-mug-2.jpg": "image/jpeg", "demo-plate-1.jpg": "image/jpeg", "demo-plate-2.jpg": "image/jpeg", "demo-vase-1.jpg": "image/jpeg", "demo-vase-2.jpg": "image/jpeg",
+               # the responsive brand variants (scripts/build_brand_images.py); a page picks one by viewport
+               "brand-hero-480.webp": "image/webp", "brand-hero-768.webp": "image/webp", "brand-hero-1280.webp": "image/webp",
+               "brand-mark-104.webp": "image/webp", "brand-mark-160.webp": "image/webp",
+               "brand-480.webp": "image/webp", "brand-960.webp": "image/webp", "brand-1280.webp": "image/webp"}
 SITE_ALIASES = {"apple-touch-icon-precomposed.png": "apple-touch-icon.png", "favicon.ico": "favicon.png"}
 
 
