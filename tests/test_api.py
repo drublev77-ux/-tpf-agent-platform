@@ -35,6 +35,30 @@ def test_intake_and_client_access(client):
     assert r.status_code == 409
 
 
+def test_intake_stores_only_allowlisted_attribution(client):
+    attribution = {
+        "page": "https://tpf-technology.com/en",
+        "referrer": "https://referrer.example/article",
+        "source": "newsletter",
+        "medium": "email",
+        "campaign": "spring",
+        "content": "hero",
+        "term": "website",
+    }
+    r = client.post("/orders", json={
+        "client_name": "Li Wei", "client_email": "li@example.com", "language": "en",
+        "request_text": "We need a landing page for our coffee shop.",
+        "attribution": attribution | {"private_note": "must not be stored"},
+    })
+    assert r.status_code == 201
+    oid = r.json()["order"]["id"]
+    data = client.portal.call(
+        client.app.state.pool.fetchval,
+        "SELECT data FROM events WHERE order_id=$1 AND name='order_created'", oid,
+    )
+    assert data == {"channel": "site", "video": False, "attribution": attribution}
+
+
 def test_operator_endpoints_need_the_admin_token(client):
     assert client.get("/admin/orders", headers={"X-Admin-Token": "nope"}).status_code == 401
     assert client.get("/admin/orders", headers={"X-Admin-Token": "test-admin"}).status_code == 200

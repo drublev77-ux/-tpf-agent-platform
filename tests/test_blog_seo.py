@@ -2,6 +2,7 @@
 engines can find it — served by the app, in the sitemap, one address per page, consent script on board."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -14,6 +15,14 @@ from tpf.config import get_settings
 ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "src" / "tpf" / "site" / "blog"
 MANIFEST = json.loads((BLOG / "manifest.json").read_text(encoding="utf-8"))
+spec = importlib.util.spec_from_file_location("build_blog_pages", ROOT / "scripts" / "build_blog_pages.py")
+BUILDER = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(BUILDER)
+
+
+def test_every_article_has_a_deliberate_cta_target():
+    expected = {(a["lang"], a["slug"]) for arts in MANIFEST.values() for a in arts}
+    assert set(BUILDER.CTA_TARGETS) == expected
 
 
 @pytest.mark.parametrize("article", [a for arts in MANIFEST.values() for a in arts], ids=lambda a: f"{a['lang']}-{a['num']}")
@@ -31,6 +40,10 @@ def test_each_article_has_a_page_of_its_own(article):
     text = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", page, flags=re.S)
     assert len(text.split()) > 300                                  # the article is in the HTML itself
     assert "Variant" not in text and "мета-описан" not in text.lower()   # the writing notes stayed out
+    target = BUILDER.CTA_TARGETS[(article["lang"], article["slug"])]
+    assert page.count('class="article-cta"') == 1
+    assert f'href="/{article["lang"]}/{target}#request"' in page
+    assert f'href="/{article["lang"]}/{target}#process"' in page
 
 
 def test_the_blog_is_served_and_in_the_sitemap(pool, settings, monkeypatch):

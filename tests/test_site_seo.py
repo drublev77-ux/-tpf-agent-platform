@@ -49,7 +49,32 @@ def test_each_language_page_is_filled_in_and_fresh(name, lang, address):
     assert all(q["acceptedAnswer"]["text"] and "{" not in q["acceptedAnswer"]["text"] for q in faq["mainEntity"])
     assert "hasOfferCatalog" not in ld["@graph"][0]            # the site shows no prices: every project is priced by estimate
     assert not PRICE.search(text), PRICE.search(text)
-    assert 'rel="preload" as="image" href="/brand-hero.jpg"' in html and 'fetchpriority="high"' in html
+    assert 'rel="preload" as="image" href="/brand-hero-768.webp"' in html and 'imagesrcset="/brand-hero-480.webp 480w, /brand-hero-768.webp 768w, /brand-hero-1280.webp 1280w"' in html
+    assert 'fetchpriority="high"' in html and 'media="print" onload="this.media=\'all\'"' in html
+
+
+def test_optimized_brand_images_are_available():
+    optimized = [
+        "brand-hero-480.webp", "brand-hero-768.webp", "brand-hero-1280.webp",
+        "brand-mark-104.webp", "brand-mark-160.webp",
+        "brand-480.webp", "brand-960.webp", "brand-1280.webp",
+    ]
+    for name in optimized:
+        image = SITE / name
+        assert image.is_file() and image.stat().st_size > 0, name
+    assert (SITE / "brand-hero-1280.webp").stat().st_size < (SITE / "brand-hero.jpg").stat().st_size
+    assert (SITE / "brand-mark-160.webp").stat().st_size < (SITE / "brand-mark.jpg").stat().st_size
+    assert (SITE / "brand-480.webp").stat().st_size < (SITE / "brand.jpg").stat().st_size
+
+
+def test_optimized_brand_images_are_served():
+    """A srcset variant without an API route answers 404 in production: the app serves only the assets it lists."""
+    html = (SITE / "index.html").read_text()
+    referenced = set(re.findall(r"/(brand[^\"\s,]+?\.webp)", html))
+    served = (ROOT / "src" / "tpf" / "api" / "main.py").read_text()
+    assert referenced, "the pages should reference the optimized variants"
+    for name in sorted(referenced):
+        assert f'"{name}"' in served, name
 
 
 def test_site_serves_language_pages_robots_and_sitemap(pool, settings, monkeypatch):
@@ -71,6 +96,10 @@ def test_site_serves_language_pages_robots_and_sitemap(pool, settings, monkeypat
         assert sitemap.text.count("<lastmod>") == len(indexnow.urls())     # every page, the privacy page and the blog included
         for address in ("/", "/en", "/privacy", "/robots.txt", "/sitemap.xml", "/brand.jpg", "/llms.txt"):
             assert client.head(address).status_code == 200, address           # crawlers ask with HEAD first
+        for variant in ("brand-hero-480.webp", "brand-hero-768.webp", "brand-hero-1280.webp",
+                        "brand-mark-104.webp", "brand-mark-160.webp", "brand-480.webp", "brand-960.webp", "brand-1280.webp"):
+            image = client.head(f"/{variant}")
+            assert image.status_code == 200 and image.headers["content-type"] == "image/webp", variant
         for address in ("/ru/", "/en/", "/nl/", "/zh/", "/privacy/"):
             moved = client.get(address, follow_redirects=False)
             assert moved.status_code == 308 and moved.headers["location"] == "https://tpf-technology.com" + address.rstrip("/")
@@ -127,6 +156,7 @@ def test_each_service_has_a_page_in_each_language_priced_by_estimate(lang):
         for code in ("ru", "en", "nl", "zh-Hans", "x-default"):
             assert f'hreflang="{code}"' in page
         assert len(re.findall(r"<h1>", page)) == 1 and 'href="/' + lang + '#contact"' in page
+        assert '<h2 id="process">' in page and '<div class="cta" id="request">' in page
         title = re.search(r"<title>(.*?)</title>", page).group(1)
         desc = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
         assert 15 <= len(title) <= 70 and (40 if lang == "zh" else 80) <= len(desc) <= 200, (slug, len(title), len(desc))  # Chinese says it in fewer characters
@@ -146,6 +176,7 @@ def test_each_niche_landing_page_exists_in_each_language(lang):
         page = (SITE / "services" / lang / f"{slug}.html").read_text(encoding="utf-8")
         assert f'<link rel="canonical" href="https://tpf-technology.com/{lang}/{slug}">' in page
         assert len(re.findall(r"<h1>", page)) == 1 and 'href="/' + lang + '#contact"' in page
+        assert '<h2 id="process">' in page and '<div class="cta" id="request">' in page
         assert 'src="/consent.js?v=2"' in page
         shown = re.findall(r'<div class="sum">(.*?)</div>', page)   # the niche packages, each priced by estimate
         assert shown and all(s.strip() for s in shown), (slug, shown)
