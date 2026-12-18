@@ -32,8 +32,9 @@
 <meta name="apple-mobile-web-app-title" content="TPF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/brand-hero.jpg" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/brand-hero-768.webp" imagesrcset="/brand-hero-480.webp 480w, /brand-hero-768.webp 768w, /brand-hero-1280.webp 1280w" imagesizes="100vw" type="image/webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#07090C;--panel:#0B0F14;--line:#16202A;--line2:#2A3844;--ink:#E6EDF2;--soft:#B7C3CC;--muted:#8D9AA5;--accent:#5CE1F0;--warm:#FFB35C;--pad:clamp(20px,5.5vw,80px);--gap:clamp(72px,10vw,140px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -66,8 +67,8 @@ h1{font-size:clamp(32px,4.2vw,58px);line-height:1.1;letter-spacing:-.02em;max-wi
 .lead{font-size:clamp(16px,1.4vw,19px);color:var(--soft);max-width:54ch}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .hero-facts{list-style:none;margin:10px 0 0;padding:18px 0 0;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--soft);font-size:15px}
-.hero-facts span{display:flex;align-items:center;gap:10px}
-.hero-facts span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 10px var(--warm)}
+.hero-facts li{display:flex;align-items:center;gap:10px}
+.hero-facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 10px var(--warm);flex:0 0 7px}
 @media(max-width:860px){.hero{display:block;min-height:0}.hero::before{display:none}
 .hero-img{position:static;transform:none;width:100%;height:clamp(200px,52vw,320px);object-fit:cover;object-position:center;display:block;border-bottom:1px solid var(--line)}
 .hero-text{width:100%;padding:32px var(--pad) 40px}}
@@ -124,7 +125,7 @@ h2{font-size:clamp(30px,4.2vw,52px);line-height:1.12;letter-spacing:-.01em}
 .chips{display:flex;flex-wrap:wrap;gap:12px;font:15px 'JetBrains Mono','Noto Sans SC',monospace;margin-top:28px}
 .chips span{padding:12px 20px;border:1px solid var(--line2);border-radius:999px}
 .chips.hot span{border-color:var(--accent);background:var(--panel)}.chips .warm{border-color:var(--warm);color:var(--warm)}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(32px,6vw,80px);padding:clamp(28px,5vw,72px);background:var(--panel);border:1px solid var(--line);border-radius:28px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(32px,6vw,80px);padding:clamp(28px,5vw,72px);background:var(--panel);border:1px solid var(--line);border-radius:28px}
 .why>div:first-child{display:flex;flex-direction:column;gap:22px}.why h2{font-size:clamp(28px,3.4vw,44px)}.why p{color:var(--muted);font-size:17px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-content:center}
 .stats b{display:block;font:500 clamp(32px,3.6vw,44px) Unbounded,sans-serif;color:var(--accent)}.stats span{color:var(--soft)}
@@ -136,7 +137,7 @@ a.case:hover{border-color:var(--line2);color:var(--ink)}.case img{width:100%;hei
 .case .open{color:var(--accent);font-weight:600;margin-top:auto}.case .open.off{color:var(--soft);font-weight:500}
 @media(max-width:820px){.cases{grid-template-columns:1fr}}
 
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,6vw,80px)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(32px,6vw,80px)}
 .contact>div{display:flex;flex-direction:column;gap:26px}.contact h2{font-size:clamp(32px,4.4vw,56px);line-height:1.08}
 form{display:flex;flex-direction:column;gap:20px;padding:clamp(24px,3.5vw,48px);background:var(--panel);border:1px solid var(--line);border-radius:28px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
@@ -151,15 +152,15 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .filepick input:focus-visible+.pickbtn{outline:2px solid var(--accent);outline-offset:3px}
 .pickname{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.small{font-size:13px;color:#8D9AA5}
+.small{font-size:13px;color:#8D9AA5}.small a{text-decoration:underline;text-underline-offset:2px}
 .msg{padding:16px 18px;border-radius:14px;border:1px solid var(--accent);font-size:15px}.msg.err{border-color:var(--warm);color:var(--warm)}
 footer{margin-top:var(--gap);padding:40px var(--pad);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:14px;color:#8D9AA5}
 footer img{width:240px;height:94px;object-fit:cover;object-position:center 55%;border-radius:14px;border:1px solid var(--line);display:block}
-footer div{display:flex;gap:24px}footer a{color:var(--muted)}
+footer div{display:flex;gap:24px;flex-wrap:wrap;min-width:0}footer a{color:var(--muted)}
 @media(max-width:1360px){nav{gap:clamp(14px,1.6vw,26px)}.langs a{min-width:38px;padding:0 9px}}@media(max-width:1180px){.cta-top{display:none}}
 @media(max-width:900px){nav{display:none}.cta-top{display:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid3{grid-template-columns:1fr}.card{min-height:0}}
-@media(max-width:420px){header{gap:10px}.logo{font-size:15px;gap:8px}.logo .mark{width:44px;height:44px}.langs a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-width:36px;padding:0 7px}}
+@media(max-width:420px){header{gap:8px}.logo{font-size:14px;gap:7px;min-width:0}.logo .mark{width:40px;height:40px;flex:0 0 40px}.logo span{display:none}.right{gap:8px;min-width:0}.langs{gap:0;padding:2px;flex:0 0 auto}.langs a{height:34px;min-width:0;padding:0 7px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <!-- Visit counts: Vercel Web Analytics, no cookies. Described in /privacy. -->
@@ -170,8 +171,8 @@ footer div{display:flex;gap:24px}footer a{color:var(--muted)}
 </head>
 <body>
 <header>
-<a class="logo" href="#top" aria-label="TPF Technology">
-<img class="mark" src="/brand-mark.jpg" alt="" width="52" height="52">
+<a class="logo" href="#top">
+<img class="mark" src="/brand-mark.jpg" srcset="/brand-mark-104.webp 104w, /brand-mark-160.webp 160w" sizes="52px" alt="" width="52" height="52">
 <div>TPF<span>technology</span></div></a>
 <nav>
 <a href="#services" data-t="nav_services"></a><a href="#automation" data-t="nav_auto"></a><a href="#prices" data-t="nav_prices"></a><a href="#contact" data-t="nav_contact"></a>
@@ -184,7 +185,7 @@ footer div{display:flex;gap:24px}footer a{color:var(--muted)}
 
 <main>
 <section class="hero" id="top">
-<img class="hero-img" src="/brand-hero.jpg" id="heroimg" alt="" width="1280" height="470" fetchpriority="high">
+<img class="hero-img" src="/brand-hero.jpg" srcset="/brand-hero-480.webp 480w, /brand-hero-768.webp 768w, /brand-hero-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 100vw" id="heroimg" alt="" width="1280" height="470" fetchpriority="high">
 <div class="hero-text">
 <div class="kicker"><span class="k-long" data-t="hero_kicker"></span><span class="k-short" data-t="hero_kicker_s"></span></div>
 <h1><span style="color:inherit" data-t="hero_title"></span><span data-t="dot"></span></h1>
@@ -259,10 +260,10 @@ footer div{display:flex;gap:24px}footer a{color:var(--muted)}
 </main>
 
 <footer>
-<img src="/brand.jpg" alt="TPF Technology" loading="lazy" width="240" height="94">
+<img src="/brand.jpg" srcset="/brand-480.webp 480w, /brand-960.webp 960w, /brand-1280.webp 1280w" sizes="240px" alt="TPF Technology" loading="lazy" width="240" height="94">
 <span data-t="footer"></span>
 <div><a href="#services" data-t="nav_services"></a><a href="#prices" data-t="nav_prices"></a><a href="#contact" data-t="nav_contact"></a><a id="bloglink" data-t="nav_blog"></a><a href="/privacy" data-t="privacy"></a></div>
-<p class="footer-info" style="font-size:12px;opacity:.75;margin:6px 0 0">TPF Technology — software development studio, Warsaw, Poland. Company information: orders@tpf-technology.com.</p>
+<p class="footer-info" style="font-size:12px;margin:6px 0 0">TPF Technology — software development studio, Warsaw, Poland. Company information: orders@tpf-technology.com.</p>
 </footer>
 
 <script>
@@ -647,348 +648,3 @@ var LOOK = {
     f_currency: '付款货币',
     pr_note: '可使用银行卡以欧元或美元付款——请在需求中选择货币。报价不含可能需要的第三方付费服务（例如您自己的域名）。' }
 };
-var CASES = [{"img": "/case-brigada.jpg", "href": "", "ru": ["ПРИЛОЖЕНИЕ ДЛЯ КОМАНДЫ · ДЕМО", "«Ремонт‑Бригада»", "Бригадир и рабочие входят со своими ролями. Чат по каждому объекту, чеки с фото, смены с отметкой места по геолокации и табель часов. Ставится на телефон с сайта.", ["Роли и вход", "Чат и файлы", "Геолокация"]], "en": ["TEAM APP · DEMO", "Remont‑Brigada", "A foreman and workers sign in with their own roles. A chat per site, receipts with photos, shifts clocked with the phone's location, and a timesheet. Installs on a phone from the site.", ["Roles and sign‑in", "Chat and files", "Geolocation"]], "zh": ["团队应用 · 演示", "“Remont‑Brigada”", "工长和工人按各自角色登录。每个工地有聊天、带照片的票据、按手机定位打卡的班次和工时表。可从网站安装到手机。", ["角色与登录", "聊天与文件", "定位"]]}, {"img": "/case-gge.jpg", "href": "https://www.globalgainengine.online", "ru": ["ВЕБ‑ПЛАТФОРМА · СОБСТВЕННЫЙ ПРОДУКТ", "Global Gain Engine", "Сервис автоматизации торговли на криптобиржах: ИИ‑агенты, сигналы с планом сделки, демо‑режим, личный кабинет, тарифы и приём оплаты.", ["React и TypeScript", "Supabase", "6 бирж"]], "en": ["WEB PLATFORM · OUR OWN PRODUCT", "Global Gain Engine", "A service that automates trading on crypto exchanges: AI agents, signals with a trade plan, a demo mode, a personal account, plans and payments.", ["React and TypeScript", "Supabase", "6 exchanges"]], "zh": ["网络平台 · 自有产品", "Global Gain Engine", "加密货币交易所自动化交易服务：AI 智能体、带交易计划的信号、模拟模式、个人账户、套餐与收款。", ["React 与 TypeScript", "Supabase", "6 家交易所"]]}, {"img": "/case-caliber.jpg", "href": "https://tpflabs.com", "ru": ["АГРОРОБОТ · СОБСТВЕННЫЙ ПРОДУКТ", "CALIBER+ от TPF Labs", "Автономный робот для селективного сбора голубики на свежий рынок: ИИ‑зрение спелости, четыре манипулятора и мягкий захват. Сейчас готовится полевой прототип и набор хозяйств на пилот 2027.", ["ИИ‑зрение", "Робототехника", "Пилоты 2027"]], "en": ["AGRI ROBOT · OUR OWN PRODUCT", "CALIBER+ by TPF Labs", "An autonomous robot for selective harvesting of fresh-market blueberries: AI ripeness vision, four arms and a soft gripper. The field prototype is in preparation and pilot farms for 2027 are being selected.", ["AI vision", "Robotics", "2027 pilots"]], "zh": ["农业机器人 · 自有产品", "TPF Labs 的 CALIBER+", "面向鲜果市场的蓝莓选择性自主采摘机器人：AI 成熟度识别、四条机械臂和柔性夹爪。田间原型正在准备中，2027 年试点农场正在招募。", ["AI 视觉", "机器人", "2027 试点"]]}, {"img": "/case-glina-shop.jpg", "href": "https://tpf-order-5.vercel.app", "ru": ["ИНТЕРНЕТ‑МАГАЗИН · ДЕМО", "Магазин керамики «Глина»", "Каталог с категориями, корзина, оформление заказа с самовывозом или доставкой и оплата картой через Stripe (в демо — тестовый режим). Товары и заказы ведутся в админке.", ["Каталог и корзина", "Оплата картой", "Админка"]], "en": ["ONLINE SHOP · DEMO", "Glina ceramics shop", "A catalogue with categories, a cart, checkout with pickup or delivery, and card payments through Stripe (test mode in the demo). Products and orders are managed in an admin panel.", ["Catalogue and cart", "Card payments", "Admin panel"]], "zh": ["网店 · 演示", "“Glina”陶瓷店", "带分类的商品目录、购物车、自提或配送下单，以及通过 Stripe 刷卡支付（演示为测试模式）。商品和订单在后台管理。", ["目录与购物车", "刷卡支付", "后台"]]}, {"img": "/case-glina-app.jpg", "href": "https://tpf-order-3.vercel.app", "ru": ["ВЕБ‑ПРИЛОЖЕНИЕ · ДЕМО", "Запись на мастер‑классы «Глина»", "Расписание со свободными местами и запись в два шага. Владелец добавляет мастер‑классы и видит записи в админке; места считаются автоматически.", ["База данных", "Запись онлайн", "Админка"]], "en": ["WEB APP · DEMO", "Glina workshop booking", "A timetable with free places and booking in two steps. The owner adds workshops and sees bookings in an admin panel; places are counted automatically.", ["Database", "Online booking", "Admin panel"]], "zh": ["网络应用 · 演示", "“Glina”课程预约", "显示剩余名额的课程表，两步完成预约。店主在后台添加课程并查看预约，名额自动计算。", ["数据库", "在线预约", "后台"]]}, {"img": "/case-mastera.jpg", "href": "", "ru": ["ПРИЛОЖЕНИЕ ДЛЯ КОМАНДЫ · ДЕМО", "«Мастера»", "Учёт задач и объектов ремонтной бригады. Три роли: рабочий видит свои задачи, бригадир — задачи бригады, менеджер ведёт объекты и сроки.", ["3 роли", "Задачи и объекты", "Телефон и компьютер"]], "en": ["TEAM APP · DEMO", "Mastera", "Tasks and sites for a renovation crew. Three roles: a worker sees their own tasks, a foreman the crew's tasks, a manager runs sites and deadlines.", ["3 roles", "Tasks and sites", "Phone and desktop"]], "zh": ["团队应用 · 演示", "“Mastera”", "装修队的任务与工地管理。三种角色：工人看自己的任务，工长看全队任务，经理管理工地和期限。", ["3 种角色", "任务与工地", "手机与电脑"]]}, {"img": "/case-glina-bot.jpg", "href": "https://tpf-order-4.vercel.app", "ru": ["TELEGRAM‑БОТ · ДЕМО", "Бот студии «Глина»", "Бот показывает расписание, записывает на мастер‑класс по шагам и отвечает на частые вопросы. Записи и тексты владелец ведёт в веб‑админке.", ["Telegram", "Запись по шагам", "Веб‑админка"]], "en": ["TELEGRAM BOT · DEMO", "Glina studio bot", "The bot shows the timetable, books a workshop step by step and answers common questions. The owner manages bookings and texts in a web admin panel.", ["Telegram", "Step‑by‑step booking", "Web admin"]], "zh": ["TELEGRAM 机器人 · 演示", "“Glina”工作室机器人", "机器人显示课程表、分步预约课程并回答常见问题。店主在网页后台管理预约和文本。", ["Telegram", "分步预约", "网页后台"]]}, {"img": "/case-yoga.jpg", "href": "https://tpf-order-2.vercel.app", "ru": ["САЙТ ИЗ НЕСКОЛЬКИХ СТРАНИЦ · ДЕМО", "Студия йоги «Лотос»", "Три страницы: главная с преимуществами, расписание с ценами и контакты с формой заявки.", ["Next.js", "3 страницы", "Форма заявки"]], "en": ["MULTI‑PAGE SITE · DEMO", "Lotos yoga studio", "Three pages: a home page with the studio's strengths, a timetable with prices, and contacts with a request form.", ["Next.js", "3 pages", "Request form"]], "zh": ["多页网站 · 演示", "“Lotos”瑜伽馆", "三个页面：介绍优势的首页、带价格的课程表，以及带咨询表单的联系页。", ["Next.js", "3 个页面", "咨询表单"]]}, {"img": "/case-zerno.jpg", "href": "https://tpf-order-1.vercel.app", "ru": ["ЛЕНДИНГ · ДЕМО", "Кофейня «Зерно»", "Одностраничный сайт: первый экран, меню с ценами, адрес и часы работы, звонок в одно касание.", ["Next.js", "Адаптивная вёрстка", "Исходный код у клиента"]], "en": ["LANDING PAGE · DEMO", "Zerno coffee shop", "A one‑page site: hero, menu with prices, address and opening hours, one‑tap call.", ["Next.js", "Responsive layout", "Client owns the source"]], "zh": ["落地页 · 演示", "“Zerno”咖啡馆", "单页网站：首屏、带价格的菜单、地址与营业时间、一键拨号。", ["Next.js", "响应式布局", "源代码归客户所有"]]}];
-// Nederlands. The page is in Dutch, and so is the order placed from it: the agents write in the client's language,
-// and the e-mails and the order page are translated (tpf/i18n.py).
-I18N.nl = Object.assign({}, I18N.en, {
-  lang_label: 'Taal', nav_blog: 'Blog', nav_services: 'Diensten', nav_prices: 'Prijzen', nav_agents: 'AI‑agents', nav_stack: 'Technologie', nav_cases: 'Projecten', nav_contact: 'Contact', cta_discuss: 'Project bespreken',
-  hero_kicker: 'STUDIO VOOR SOFTWAREONTWIKKELING', hero_kicker_s: 'SOFTWARESTUDIO', hero_title: 'Wij bouwen software die meedenkt', dot: '.',
-  hero_cta: 'Neem contact op', img_alt: 'Een gloeiend brein boven een neuraal netwerk — het embleem van TPF Technology', menu: 'Menu openen',
-  sv_kicker: '01 / DIENSTEN', sv_title: 'Wat wij bouwen',
-  pr_kicker: 'PRIJZEN', pr_title: 'Wat het kost', pr_lead: 'De prijs hangt af van de omvang. U krijgt de offerte gratis en vóór betaling; de helft betaalt u vóór de start, de andere helft vóór de livegang.',
-  prices: [
-    { title: 'Landingspagina', sum: 'op offerte', text: 'Eén pagina met een aanvraagformulier: ontwerp, teksten op basis van uw gegevens, mobiele weergave, publicatie.' },
-    { title: 'Website met meerdere pagina’s', sum: 'op offerte', text: 'Drie pagina’s of meer: diensten, prijzen, contact en een aanvraagformulier dat in uw mailbox binnenkomt.' },
-    { title: 'Webapplicatie', sum: 'op offerte', text: 'Een site met een database en een beheeromgeving: afspraken, aanvragen, een catalogus, een rooster — u beheert de gegevens zelf.' },
-    { title: 'App met gebruikersaccounts', sum: 'op offerte', text: 'Medewerkers of klanten loggen in met e‑mail en wachtwoord, elk met een eigen rol: een medewerker ziet zijn eigen taken, een manager ziet alles. U voegt de mensen zelf toe.' },
-    { title: 'Webshop', sum: 'op offerte', text: 'Catalogus, winkelwagen, afrekenen en kaartbetaling op uw eigen Stripe‑account — het geld gaat rechtstreeks naar u.' },
-    { title: 'Mobiele app', sum: 'op offerte', text: 'Een webapplicatie die zich als gewone app op het telefoonscherm installeert: eigen icoon, volledig scherm, zonder appstores.' },
-    { title: 'Eenvoudige Telegram‑bot', sum: 'op offerte', text: 'Een knoppenmenu, antwoorden op veelgestelde vragen, contactgegevens en het verzamelen van aanvragen.' },
-    { title: 'Telegram‑bot met reserveringen', sum: 'op offerte', text: 'Stap voor stap reserveren of bestellen, meldingen aan de eigenaar en een webbeheeromgeving voor de gegevens.' },
-    { title: 'Iets anders', sum: 'op offerte', text: 'Beschrijf de opdracht — wij schatten omvang en prijs binnen een uur.' }
-  ],
-  ag_kicker: '02 / AI‑AGENTS', ag_title: 'Volledig autonome AI‑agents leveren klantopdrachten op',
-  ag_lead: 'Agents nemen de opdracht aan, schrijven de specificatie, ontwerpen, bouwen, testen en leveren het resultaat op — 24/7, zonder handmatige stappen. Engineers van TPF bewaken de kwaliteit en grijpen alleen in als dat nodig is.',
-  hitl_title: 'Autonoom, 24/7',
-  hitl_text: 'Een opdracht gaat van aanvraag tot oplevering zonder handmatige stappen. U ziet de status live; engineers van TPF bewaken de kwaliteit.',
-  hitl_tags: ['Aanvraag → Specificatie', 'Code → Tests', 'Release → Oplevering'],
-  why_kicker: '03 / WAAROM WIJ', cs_kicker: '05 / PROJECTEN', cs_title: 'Geselecteerd werk', cs_all: 'Alle projecten →',
-  ct_kicker: '04 / CONTACT', ct_title: 'Vertel ons over uw idee',
-  f_name: 'Naam', f_name_ph: 'Hoe mogen we u aanspreken', f_contact: 'Telefoon of e‑mail', f_contact_ph: 'Zodat we contact kunnen opnemen', f_type: 'Soort project',
-  f_about: 'Over het project', f_about_ph: 'Beschrijf de opdracht in het kort', f_submit: 'Aanvraag versturen',
-  footer: '© 2026 TPF Technology. Alle rechten voorbehouden.'
-});
-EXTRA.nl = Object.assign({}, EXTRA.en, {
-  seo_title: 'Websites, webapps en Telegram‑bots laten maken — TPF Technology',
-  seo_desc: 'TPF Technology bouwt websites, webapps, webshops en Telegram‑bots, en automatiseert werk met AI. Specificatie en offerte gratis voor betaling.',
-  privacy: 'Privacybeleid', f_email: 'E‑mail',
-  f_consent: 'Door op de knop te klikken gaat u ermee akkoord dat wij deze gegevens verwerken om uw aanvraag te beantwoorden.',
-  f_video: 'Foto of video (optioneel)', f_video_hint: 'Stuur een foto (schets, screenshot, document) of vertel over de opdracht in een video — wij maken de specificatie en offerte op basis van het bestand. Foto’s JPG, PNG of WebP tot 10 MB; video’s tot 50 MB, wij bekijken de eerste 5 minuten.',
-  in_video: 'De beschrijving staat in het bijgevoegde bestand.', e_video: 'Het bestand is te groot: foto’s tot 10 MB, video’s tot 50 MB. Maak het kleiner of beschrijf de opdracht in tekst.',
-  e_type: 'Wij konden dit bestand niet openen. Stuur een JPG- of PNG-foto, of een MP4-, MOV- of WebM-video.', e_upload: 'Het bestand kon niet worden geüpload. Verstuur de aanvraag zonder bestand of probeer het opnieuw.', uploading: 'Bestand uploaden… ',
-  ok_video: 'Aanvraag ontvangen. Wij bekijken het bestand en mailen u de specificatie en offerte (in het Engels). Status van uw opdracht: ',
-  sending: 'Versturen…', ok: 'Aanvraag ontvangen. U ontvangt een bevestiging per e‑mail (in het Engels). Status van uw opdracht: ', ok_link: 'uw opdrachtpagina',
-  e_fields: 'Vul uw naam en e‑mailadres in en beschrijf de opdracht (minimaal 10 tekens).',
-  e_busy: 'Er komen nu te veel aanvragen binnen. Probeer het over een uur opnieuw.', e_fail: 'Versturen is niet gelukt. Probeer het later nog eens.'
-});
-ACTUAL.nl = {
-  hero_lead: 'Wij bouwen websites, webapplicaties, webshops en Telegram‑bots met een team van AI‑agents onder toezicht van engineers — van aanvraag tot livegang.',
-  tags: ['Web', 'Telegram', 'Op de telefoon', 'AI‑agents'],
-  sv_lead: 'Van aanvraag en offerte tot livegang — op één platform. De broncode en alle rechten blijven bij u.',
-  services: [
-    { title: 'Landingspagina’s en websites', text: 'Eén pagina of meerdere: ontwerp, teksten op basis van uw gegevens, mobiele weergave en een aanvraagformulier dat in uw mailbox binnenkomt.' },
-    { title: 'Webapplicaties', text: 'Een site met een database en een beheeromgeving: afspraken, aanvragen, een catalogus, een rooster. U beheert de gegevens zelf, zonder ontwikkelaar. Medewerkers of klanten kunnen inloggen, elk met een eigen rol.' },
-    { title: 'Webshops', text: 'Catalogus, winkelwagen, afrekenen, voorraadbeheer en kaartbetaling. Producten en bestellingen staan in uw beheeromgeving.' },
-    { title: 'Telegram‑bots', text: 'Een knoppenmenu, antwoorden op veelgestelde vragen, stap voor stap reserveren of bestellen, meldingen aan de eigenaar en een webbeheeromgeving.' },
-    { title: 'Apps op de telefoon', text: 'Een applicatie of webshop installeert zich op het beginscherm met een eigen icoon en opent schermvullend — zonder appstores.' },
-    { title: 'Betalingen ontvangen', text: 'Wij koppelen Stripe aan uw eigen account: het geld van uw klanten gaat rechtstreeks naar u, niet via ons.' },
-    { title: 'CRM-integratie', text: 'Wij koppelen uw webshop of site aan een CRM, boekhouding en n8n via open API’s: bestellingen komen vanzelf in de CRM, statussen en voorraad blijven synchroon.' }
-  ],
-  agents: [
-    { title: 'Analist', text: 'Neemt de aanvraag aan, verduidelijkt de wensen, schrijft de specificatie en berekent offerte en planning.' },
-    { title: 'Architect', text: 'Ontwerpt de pagina’s, de gegevens en de uitstraling: kleuren, lettertypen, structuur.' },
-    { title: 'Ontwikkelaar', text: 'Schrijft de code van het product en past die aan na de controles en uw wijzigingsverzoeken.' },
-    { title: 'Tester', text: 'Bouwt het project, controleert afhankelijkheden op kwetsbaarheden, opent elke pagina en vergelijkt het resultaat met de specificatie.' },
-    { title: 'Reviewer', text: 'Controleert de specificatie, het ontwerp en de code onafhankelijk opnieuw vóór elke volgende stap.' },
-    { title: 'DevOps', text: 'Publiceert een versie ter beoordeling en, na uw akkoord, de live versie, en draagt de broncode aan u over.' }
-  ],
-  benefits: [
-    { title: 'Snel', text: 'Agents werken de klok rond: de offerte is meestal binnen een uur klaar, de eerste versie binnen uren of dagen.' },
-    { title: 'Zonder risico', text: 'De offerte is gratis en komt vóór elke betaling. De helft betaalt u vóór de start, de rest pas nadat u het werk hebt goedgekeurd.' },
-    { title: 'Transparant', text: 'Elke opdracht heeft een eigen pagina: status, specificatie, offerte, de testversie en een knop “wijzigingen aanvragen”.' }
-  ],
-  nav_stack: 'Technologie', st_kicker: '03 / TECHNOLOGIE', st_title: 'Waarop wij bouwen',
-  st_lead: 'Beproefde technologie: het product laadt snel, werkt op de telefoon en is niet aan ons gebonden — u kunt de code meenemen en overal verder ontwikkelen.',
-  integrations: ['Telegram', 'Stripe', 'E‑mailmeldingen', 'Installeert op de telefoon', 'GitHub'],
-  why_title: 'Transparant, en u betaalt nooit blind', why_lead: 'Op uw opdrachtpagina ziet u op elk moment de status. U keurt het werk goed vóór de laatste betaling, en de broncode en alle rechten zijn van u.',
-  stats: [ { num: '100%', label: 'eigendom van de code is van u' }, { num: '50/50', label: 'betaling: vóór de start en na goedkeuring' }, { num: '1 uur', label: 'meestal tot een gratis offerte' }, { num: 'Alle', label: 'talen: schrijf in uw eigen taal — wij antwoorden in dezelfde taal' } ],
-  ct_lead: 'Beschrijf de opdracht — wij mailen de specificatie, offerte en planning, meestal binnen een uur. Gratis. U mag in het Nederlands schrijven; wij antwoorden in het Nederlands.',
-  types: ['Landingspagina of website', 'Webapplicatie', 'Webshop', 'Telegram‑bot', 'App op de telefoon', 'Procesautomatisering', 'Anders']
-};
-AUTOMATION.nl = {
-  nav_auto: 'Automatisering', au_kicker: '02 / AUTOMATISERING', au_title: 'Wij automatiseren routinewerk',
-  au_lead: 'Aanvragen, herinneringen, documenten en gegevensuitwisseling tussen diensten lopen vanzelf — in een applicatie die wij rond uw proces bouwen. U controleert alleen het resultaat.',
-  automation: [
-    { title: 'Geen aanvraag gaat verloren', text: 'Elke aanvraag, reservering of bestelling komt direct in de database, wordt naar u gemaild en gaat via een webhook naar uw n8n, Zapier, Make of CRM.' },
-    { title: 'Herinneringen en overzichten', text: 'Volgens een schema herinnert de applicatie mensen aan deadlines, stuurt een dagelijks of wekelijks overzicht en sluit af wat over tijd is.' },
-    { title: 'Mails zonder handwerk', text: 'Een reserveringsbevestiging, een statuswijziging, een klaar document — de mail aan een klant of collega gaat vanzelf de deur uit, en antwoorden komen bij u binnen.' },
-    { title: 'Documenten en Excel', text: 'Een offerte, factuur of rapport als pdf — met één klik uit uw eigen gegevens. Lijsten worden naar Excel geëxporteerd en eruit geïmporteerd.' },
-    { title: 'AI in het proces', text: 'Een model leest een foto van een bon of een pdf en vult het formulier in, schrijft een concepttekst, beantwoordt vragen over uw gegevens. Een mens bevestigt het resultaat.' },
-    { title: 'Gekoppeld aan uw diensten', text: 'Wij sturen gegevens naar een CRM, boekhouding, agenda of messenger en lezen ze terug — via de openbare API van de dienst en uw eigen account.' }
-  ],
-  au_how_title: 'Waar te beginnen', au_how: 'Beschrijf wat nu met de hand gebeurt en in welke diensten. Wij mailen de specificatie en offerte, meestal binnen een uur — gratis en vóór elke betaling.',
-  au_cta: 'Beschrijf het proces',
-  au_note: 'Wij koppelen geen banken, overheidssystemen, software die op uw eigen computers draait of diensten zonder openbare API. Elke koppeling controleert u op de testversie vóór de laatste betaling.'
-};
-LOOK.nl = { cs_lead: 'De demoprojecten zijn op ons platform gebouwd, van aanvraag tot livegang. Ook onze eigen producten staan hier.', case_open: 'Site openen →', case_ask: 'Inloggen vereist — tonen wij op verzoek', sv_kicker: '01 / DIENSTEN', st_kicker: '03 / TECHNOLOGIE', why_kicker: '03 / WAAROM WIJ', cs_kicker: '05 / PROJECTEN', ct_kicker: '04 / CONTACT',
-  hero_facts: ['Gratis offerte vóór betaling', 'Betaling 50/50', 'De code en alle rechten zijn van u'],
-  usd: [],
-  f_currency: 'Valuta',
-  pr_note: 'U betaalt per kaart in euro of Amerikaanse dollar — kies de valuta in de aanvraag. De offerte is exclusief betaalde diensten van derden als die nodig zijn (bijvoorbeeld uw eigen domeinnaam).' };
-[
-  ['TEAM‑APP · DEMO', 'Remont‑Brigada', 'Een uitvoerder en vakmensen loggen in met hun eigen rol. Een chat per project, bonnen met foto’s, diensten geregistreerd met de locatie van de telefoon en een urenstaat. Installeert op de telefoon vanaf de site.', ['Rollen en inloggen', 'Chat en bestanden', 'Geolocatie']],
-  ['WEBPLATFORM · EIGEN PRODUCT', 'Global Gain Engine', 'Een dienst die handelen op cryptobeurzen automatiseert: AI‑agents, signalen met een handelsplan, een demomodus, een persoonlijk account, abonnementen en betalingen.', ['React en TypeScript', 'Supabase', '6 beurzen']],
-  ['LANDBOUWROBOT · EIGEN PRODUCT', 'CALIBER+ van TPF Labs', 'Een autonome robot voor de selectieve oogst van verse blauwe bessen: AI-rijpheidsherkenning, vier armen en een zachte grijper. Het veldprototype wordt voorbereid en pilotbedrijven voor 2027 worden geselecteerd.', ['AI-visie', 'Robotica', 'Pilots 2027']],
-  ['WEBSHOP · DEMO', 'Keramiekwinkel Glina', 'Een catalogus met categorieën, een winkelwagen, afrekenen met afhalen of bezorgen en kaartbetaling via Stripe (testmodus in de demo). Producten en bestellingen staan in een beheeromgeving.', ['Catalogus en winkelwagen', 'Kaartbetaling', 'Beheeromgeving']],
-  ['WEBAPP · DEMO', 'Workshops boeken bij Glina', 'Een rooster met vrije plaatsen en boeken in twee stappen. De eigenaar voegt workshops toe en ziet de boekingen in een beheeromgeving; plaatsen worden automatisch geteld.', ['Database', 'Online boeken', 'Beheeromgeving']],
-  ['TEAM‑APP · DEMO', 'Mastera', 'Taken en projecten van een renovatieteam. Drie rollen: een vakman ziet zijn eigen taken, een uitvoerder die van het team, een manager beheert projecten en deadlines.', ['3 rollen', 'Taken en projecten', 'Telefoon en computer']],
-  ['TELEGRAM‑BOT · DEMO', 'Bot van studio Glina', 'De bot toont het rooster, boekt stap voor stap een workshop en beantwoordt veelgestelde vragen. De eigenaar beheert boekingen en teksten in een webbeheeromgeving.', ['Telegram', 'Stap voor stap boeken', 'Webbeheer']],
-  ['WEBSITE MET MEERDERE PAGINA’S · DEMO', 'Yogastudio Lotos', 'Drie pagina’s: een homepage met de sterke punten van de studio, een rooster met prijzen en een contactpagina met aanvraagformulier.', ['Next.js', '3 pagina’s', 'Aanvraagformulier']],
-  ['LANDINGSPAGINA · DEMO', 'Koffiebar Zerno', 'Een site van één pagina: openingsscherm, menu met prijzen, adres en openingstijden, bellen met één tik.', ['Next.js', 'Responsieve weergave', 'De klant bezit de broncode']]
-].forEach(function (x, i) { CASES[i].nl = x; });
-// Questions people ask before ordering. Answers repeat only what the page itself says; {0}, {1}, {2}, {6} are the
-// "from" prices of the price list in the same language, so a price change cannot leave an answer behind.
-var FAQ = {
-  ru: { f_choose: 'Выбрать фото или видео', f_nofile: 'Файл не выбран', more: 'Подробнее →', fq_kicker: 'ВОПРОСЫ И ОТВЕТЫ', fq_title: 'Частые вопросы', faq: [
-    ['Сколько стоит сайт, приложение или бот?', 'Цена зависит от объёма работ. Опишите задачу — мы бесплатно составим ТЗ и смету, обычно в течение часа и всегда до оплаты.'],
-    ['Как быстро будет готово?', 'Смета обычно готова в течение часа после заявки. Первая версия для проверки — за часы или дни, в зависимости от объёма.'],
-    ['Как проходит оплата?', 'Половина суммы — перед стартом, вторая половина — только после того, как вы приняли работу. Оплата банковской картой в евро или долларах США — валюту вы выбираете в заявке.'],
-    ['Кому принадлежит исходный код?', 'Вам: исходный код и все права на продукт остаются у вас. Код не привязан к нам — его можно забрать и развивать где угодно.'],
-    ['Можно ли внести правки?', 'Да. У каждого заказа своя страница со статусом, ТЗ, сметой и версией для проверки. Там же кнопка «запросить правки» — вы принимаете работу до окончательной оплаты.'],
-    ['Что нужно, чтобы начать?', 'Опишите задачу в форме на этой странице или напишите на orders@tpf-technology.com. Можно приложить фото до 10 МБ (эскиз, скриншот, документ) или видео до 50 МБ: рассказать о задаче голосом или показать пример на экране.']
-  ] },
-  en: { f_choose: 'Choose a photo or video', f_nofile: 'No file chosen', more: 'Learn more →', fq_kicker: 'FAQ', fq_title: 'Frequently asked questions', faq: [
-    ['How much does a website, app or bot cost?', 'The price depends on the scope. Describe the task and we will write the spec and estimate free of charge, usually within an hour and always before you pay.'],
-    ['How quickly will it be ready?', 'The estimate is usually ready within an hour of your request. The first version for review takes hours or days, depending on the scope.'],
-    ['How does payment work?', 'Half is due before we start, half only after you have accepted the work. You pay by card in euros or US dollars — choose the currency in the request.'],
-    ['Who owns the source code?', 'You do: the source code and all rights to the product are yours. The code is not tied to us — you can take it and develop it anywhere.'],
-    ['Can I ask for changes?', 'Yes. Every order has its own page with the status, spec, estimate and the review version, and a “request changes” button. You accept the work before the final payment.'],
-    ['What do I need to get started?', 'Describe the task in the form on this page or write to orders@tpf-technology.com. You can attach a photo of up to 10 MB (a sketch, a screenshot, a document) or a video of up to 50 MB: tell us about the task aloud or show an example on screen.']
-  ] },
-  nl: { f_choose: 'Foto of video kiezen', f_nofile: 'Geen bestand gekozen', more: 'Meer informatie →', fq_kicker: 'VRAGEN', fq_title: 'Veelgestelde vragen', faq: [
-    ['Wat kost een website, app of bot?', 'De prijs hangt af van de omvang. Beschrijf de opdracht en wij maken de specificatie en offerte gratis, meestal binnen een uur en altijd vóór betaling.'],
-    ['Hoe snel is het klaar?', 'De offerte is meestal binnen een uur na uw aanvraag klaar. De eerste versie ter beoordeling volgt binnen uren of dagen, afhankelijk van de omvang.'],
-    ['Hoe werkt de betaling?', 'De helft betaalt u vóór de start, de rest pas nadat u het werk hebt goedgekeurd. U betaalt per kaart in euro of Amerikaanse dollar — kies de valuta in de aanvraag.'],
-    ['Van wie is de broncode?', 'Van u: de broncode en alle rechten op het product zijn van u. De code is niet aan ons gebonden — u kunt hem meenemen en overal verder ontwikkelen.'],
-    ['Kan ik wijzigingen vragen?', 'Ja. Elke opdracht heeft een eigen pagina met status, specificatie, offerte, de testversie en een knop “wijzigingen aanvragen”. U keurt het werk goed vóór de laatste betaling.'],
-    ['Wat heb ik nodig om te beginnen?', 'Beschrijf de opdracht in het formulier op deze pagina of mail naar orders@tpf-technology.com. U mag in het Nederlands schrijven; wij antwoorden in het Nederlands. U kunt een foto tot 10 MB of een video tot 50 MB bijvoegen.']
-  ] },
-  zh: { f_choose: '选择照片或视频', f_nofile: '未选择文件', more: '了解更多 →', fq_kicker: '常见问题', fq_title: '常见问题', faq: [
-    ['网站、应用或机器人的价格是多少？', '价格取决于工作量。描述您的需求，我们将免费编写规格书和报价，通常在一小时内完成，并始终在付款前提供。'],
-    ['多久可以完成？', '提交需求后，报价通常在一小时内完成。首个审核版本在数小时或数天内完成，取决于工作量。'],
-    ['如何付款？', '开工前支付一半，另一半在您验收之后支付。可使用银行卡以欧元或美元付款——请在需求中选择货币。'],
-    ['源代码归谁所有？', '归您所有：源代码及产品的全部权利都属于您。代码不依赖我们——您可以带走并在任何地方继续开发。'],
-    ['可以要求修改吗？', '可以。每个订单都有独立页面：状态、规格书、报价、审核版本以及“申请修改”按钮。您在支付尾款前先验收成果。'],
-    ['如何开始？', '在本页表单中描述需求，或发送邮件至 orders@tpf-technology.com。可附上不超过 10 MB 的照片（草图、截图、文件）或不超过 50 MB 的视频：用语音讲述需求或在屏幕上展示示例。']
-  ] }
-};
-// The service cards that have a page of their own (scripts/build_service_pages.py), in the order of t.services.
-var SERVICE_PAGES = ['websites', 'web-apps', 'online-shops', 'telegram-bots', 'crm-integration'];
-// Hero and services call to action: say what we build in the headline, lead to the free estimate.
-var HERO = {
-  ru: { q_wa: 'Написать в WhatsApp', q_tg: 'Написать в Telegram', hero_title: 'От бота до полной автоматизации рабочих процессов', hero_lead: 'Команда ИИ‑агентов под контролем инженеров ведёт проект от заявки до запуска. Смету и цену вы видите до любой оплаты.', hero_cta: 'Получить смету бесплатно',
-    hero_facts: ['Смета бесплатно, обычно за час', 'Оплата 50/50', 'Код и все права — ваши'],
-    sv_cta_title: 'Не знаете, что выбрать?', sv_cta_text: 'Опишите задачу своими словами — пришлём смету и сроки, обычно в течение часа. Бесплатно.', sv_cta_btn: 'Описать задачу' },
-  en: { q_wa: 'Message on WhatsApp', q_tg: 'Message on Telegram', hero_title: 'From a bot to full automation of your workflows', hero_lead: 'A team of AI agents overseen by engineers takes your project from request to launch. You see the spec and the price before you pay anything.', hero_cta: 'Get a free estimate',
-    hero_facts: ['Free estimate, usually within an hour', 'Payment 50/50', 'The code and all rights are yours'],
-    sv_cta_title: 'Not sure what you need?', sv_cta_text: 'Describe the task in your own words — we e-mail the estimate and timeline, usually within an hour. Free.', sv_cta_btn: 'Describe the task' },
-  zh: { q_wa: 'WhatsApp 联系', q_tg: 'Telegram 联系', hero_title: '从机器人到工作流程的全面自动化', hero_lead: '由工程师监督的 AI 智能体团队负责项目从需求到上线。在任何付款之前，您即可看到需求说明和价格。', hero_cta: '免费获取报价',
-    hero_facts: ['免费报价，通常一小时内', '付款 50/50', '代码及全部权利归您'],
-    sv_cta_title: '不确定需要什么？', sv_cta_text: '用您自己的话描述任务——我们通常会在一小时内通过电子邮件发送报价和工期。免费。', sv_cta_btn: '描述任务' },
-  nl: { q_wa: 'App via WhatsApp', q_tg: 'Bericht via Telegram', hero_title: 'Van een bot tot volledige automatisering van uw werkprocessen', hero_lead: 'Een team van AI‑agents onder toezicht van engineers brengt uw project van aanvraag tot livegang. U ziet de specificatie en de prijs vóór elke betaling.', hero_cta: 'Gratis offerte aanvragen',
-    hero_facts: ['Gratis offerte, meestal binnen een uur', 'Betaling 50/50', 'De code en alle rechten zijn van u'],
-    sv_cta_title: 'Weet u niet wat u nodig heeft?', sv_cta_text: 'Beschrijf de taak in uw eigen woorden — wij mailen de offerte en planning, meestal binnen een uur. Gratis.', sv_cta_btn: 'Taak beschrijven' }
-};
-function T() { var t = Object.assign({}, I18N[lang], EXTRA[lang], ACTUAL[lang], AUTOMATION[lang], LOOK[lang], FAQ[lang], HERO[lang]); return t; }
-function render() {
-  var t = T();
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
-  document.title = t.seo_title;
-  document.querySelector('meta[name=description]').content = t.seo_desc;
-  document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = t[n.dataset.t] || ''; });
-  if (!window.__chat) { window.__chat = true;
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('[data-chat]'); if (!a) return;
-      e.preventDefault();
-      var n = [375, 29, 720, 95, 74].join('');
-      window.open(a.dataset.chat === 'wa' ? 'https://wa.me/' + n : 'https://t.me/+' + n, '_blank', 'noopener');
-    }); }
-  document.getElementById('fwa').setAttribute('aria-label', t.q_wa); document.getElementById('ftg').setAttribute('aria-label', t.q_tg);
-  document.querySelectorAll('[data-ph]').forEach(function (n) { n.placeholder = t[n.dataset.ph] || ''; });
-  var bl = document.getElementById('bloglink'); if (bl) { bl.href = (lang === 'zh' ? '/en' : '/' + lang) + '/blog'; }
-  document.querySelectorAll('[data-list]').forEach(function (n) { fill(n, t[n.dataset.list], function (s) { return el('span', s); }); });
-  document.getElementById('heroimg').alt = t.img_alt;
-  // What search engines read about the studio: the same services and "from" prices the page shows, in its language.
-  var ld = document.getElementById('ld'), data = JSON.parse(ld.textContent);
-  var offers = t.prices.map(function (p) {
-    var from = parseInt(String(p.sum).replace(/\D/g, ''), 10);
-    return from ? { '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.title, description: p.text },
-      priceSpecification: { '@type': 'PriceSpecification', minPrice: from, priceCurrency: 'EUR' } } : null; }).filter(Boolean);
-  if (offers.length) data['@graph'][0].hasOfferCatalog = { '@type': 'OfferCatalog', name: t.pr_title, itemListElement: offers };
-  else delete data['@graph'][0].hasOfferCatalog;      // every price is 'on quote': nothing to list
-  var answers = t.faq.map(function (f) { return [f[0], f[1].replace(/\{(\d)\}/g, function (m, i) { return t.prices[+i].sum; })]; });
-  data['@graph'] = data['@graph'].filter(function (g) { return g['@type'] !== 'FAQPage'; }).concat([{ '@type': 'FAQPage', inLanguage: lang === 'zh' ? 'zh-Hans' : lang,
-    mainEntity: answers.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) }]);
-  ld.textContent = JSON.stringify(data);
-  fill(document.getElementById('faqlist'), answers, function (f) {
-    var d = document.createElement('details'), s = document.createElement('summary');
-    s.append(el('h3', f[0])); d.append(s, el('p', f[1])); return d; });
-  document.getElementById('langs').setAttribute('aria-label', t.lang_label);
-  fill(document.getElementById('langs'), LANGS, function (l) {
-    var b = el('a', l[1]); b.href = l[0] === 'ru' ? '/' : '/' + l[0]; b.hreflang = l[0] === 'zh' ? 'zh-Hans' : l[0]; b.setAttribute('aria-current', String(l[0] === lang));
-    b.onclick = function () { try { localStorage.setItem('tpf_lang', l[0]); } catch (e) {} };
-    return b; });
-  fill(document.getElementById('services-grid'), t.services, function (s, i) {
-    var c = el('div', null, 'card');
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('width', 40); svg.setAttribute('height', 40); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', i === 3 ? '#FFB35C' : '#5CE1F0'); svg.setAttribute('stroke-width', '1.4'); svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = ICONS[i];
-    c.append(svg, el('h3', s.title), el('p', s.text));
-    if (SERVICE_PAGES[i]) { var more = el('a', t.more, 'more'); more.href = '/' + lang + '/' + SERVICE_PAGES[i]; c.append(more); }
-    return c; });
-  (function () {                // the free estimate fills the empty cells of the services grid
-    var g = document.getElementById('services-grid'), c = el('div', null, 'card sv-cta'), b = el('a', t.sv_cta_btn, 'btn fill');
-    b.href = '#contact'; c.append(el('h3', t.sv_cta_title), el('p', t.sv_cta_text), b); g.appendChild(c); })();
-  fill(document.getElementById('auto-grid'), t.automation, function (a, i) {
-    var c = el('div', null, 'agent'), top = el('div', null, 'top');
-    top.append(el('span', '0' + (i + 1)), el('i'));
-    c.append(top, el('h3', a.title)); return c; });       // titles only: the block stays short
-  fill(document.getElementById('prices-grid'), t.prices, function (p, i) {
-    var c = el('div', null, 'prow'), cost = el('div', null, 'cost'), also = [t.usd[i], p.alt].filter(Boolean).join('  ·  ');
-    cost.append(el('div', p.sum, 'sum')); if (also) cost.append(el('div', also, 'alt'));
-    c.append(el('h3', p.title), el('p', p.text), cost); return c; });
-  fill(document.getElementById('stats'), t.stats.filter(function (s) { return s.num.indexOf('[') < 0; }), function (s) { var d = el('div'); d.append(el('b', s.num), el('span', s.label)); return d; });
-  var sel = document.getElementById('types'), keep = sel.selectedIndex;
-  fill(sel, t.types, function (s) { return el('option', s); }); if (keep > 0) sel.selectedIndex = keep;
-}
-// Each language has its own address (/ru, /en, /nl, /zh) with the page already filled in for search engines;
-// on the bare address the visitor's own language is chosen here.
-var PAGE_LANG = (location.pathname.match(/^\/(ru|en|nl|zh)\/?$/) || [])[1];
-try { var saved = localStorage.getItem('tpf_lang'); if (PAGE_LANG) lang = PAGE_LANG; else if (I18N[saved]) lang = saved; else if (/^zh/i.test(navigator.language)) lang = 'zh'; else if (/^nl/i.test(navigator.language)) lang = 'nl'; else if (!/^(ru|be|uk|kk)/i.test(navigator.language)) lang = 'en'; } catch (e) {}
-render();
-function showVideoName() { var f = document.getElementById('video').files[0], n = document.getElementById('video-name');
-  n.textContent = f ? f.name : T().f_nofile; }
-document.getElementById('video').addEventListener('change', showVideoName);
-// 'Describe the process' leads to the form with that kind of project already chosen.
-var AUTO_TYPE = 5;
-document.getElementById('auto-cta').addEventListener('click', function () { document.getElementById('types').selectedIndex = AUTO_TYPE; });
-
-// A photo is redrawn in the browser as a JPEG of at most 2000 px before it goes up: a phone photo of 15 MB
-// becomes a few hundred KB, uploads in seconds and fits the limit, and a HEIC photo arrives as a JPEG
-// wherever the browser can open it. A file the browser cannot open is refused with a clear message.
-var PHOTO_SIDE = 2000;
-function isPhoto(file) { return /^image\//.test(file.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp|avif)$/i.test(file.name); }
-function shrinkPhoto(file) {
-  return new Promise(function (resolve, reject) {
-    var url = URL.createObjectURL(file), img = new Image();
-    img.onload = function () {
-      try {                                        // an error here must reach the form, or it would wait forever
-        URL.revokeObjectURL(url);
-        var w = img.naturalWidth, h = img.naturalHeight;
-        if (!w || !h) throw new Error('type');
-        var k = Math.min(1, PHOTO_SIDE / Math.max(w, h)), c = document.createElement('canvas');
-        c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
-        var g = c.getContext('2d'); if (!g) throw new Error('type');
-        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-        c.toBlob(function (b) {
-          if (!b) return reject(new Error('type'));
-          resolve(new File([b], (file.name || 'photo').replace(/\.[^.]*$/, '') + '.jpg', { type: 'image/jpeg' }));
-        }, 'image/jpeg', 0.92);
-      } catch (e) { reject(e); }
-    };
-    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('type')); };
-    img.src = url;
-  });
-}
-// A JPG, PNG or WebP the server takes as it is goes up unchanged when it is small, or when redrawing it
-// fails or does not make it smaller; anything else must be redrawn.
-var PLAIN_PHOTO = /\.(jpe?g|png|webp)$/i;
-function preparePhoto(file) {
-  var plain = PLAIN_PHOTO.test(file.name) && file.size <= 10 * 1024 * 1024;
-  if (file.size > 50 * 1024 * 1024) return Promise.reject(new Error('big'));
-  if (plain && file.size <= 2 * 1024 * 1024) return Promise.resolve(file);
-  // a phone that runs out of memory may never call back: after 20 s the form goes on without the redraw
-  var slow = new Promise(function (resolve, reject) { setTimeout(function () { reject(new Error('type')); }, 20000); });
-  return Promise.race([shrinkPhoto(file), slow]).then(function (small) { return plain && small.size >= file.size ? file : small; },
-    function (e) { if (plain) return file; throw e; });
-}
-
-// When a file does not go through, the browser tells the server at which step and with which error, so a
-// failure on a visitor's phone can be found. No name, address or file content: type, extension, size only.
-function uploadNote(stage, file, err) {
-  try {
-    fetch('/uploads/client-note', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ stage: stage, error: String(err && (err.message || err) || '').slice(0, 300),
-        ua: navigator.userAgent.slice(0, 300), file_type: file ? String(file.type).slice(0, 80) : '',
-        file_ext: file ? ((file.name || '').match(/\.[a-z0-9]{1,10}$/i) || [''])[0] : '', file_size: file ? file.size : 0 }) });
-  } catch (e) {}
-}
-var pageErrorSent = false;
-window.addEventListener('error', function (e) { if (pageErrorSent) return; pageErrorSent = true; uploadNote('page-error', null, e.message + ' @' + (e.filename || '').slice(-40) + ':' + e.lineno); });
-
-document.getElementById('form').addEventListener('submit', function (ev) {
-  ev.preventDefault();
-  var f = ev.target, t = T(), msg = document.getElementById('msg'), btn = document.getElementById('submit');
-  function show(text, err, link) { msg.className = 'msg' + (err ? ' err' : ''); msg.textContent = text; if (link) { var a = el('a', t.ok_link); a.href = link; msg.append(a); } }
-  if (f.website.value) return;                       // bots fill the hidden field
-  var name = f.name.value.trim(), email = f.email.value.trim(), about = f.about.value.trim();
-  var file = f.video.files && f.video.files[0];
-  if (!name || !/^\S+@\S+\.\S+$/.test(email) || (about.length < 10 && !file)) { show(t.e_fields, true); return; }
-  var photo = file && isPhoto(file), picked = file;
-  if (file) uploadNote('submit', file, '');
-  if (file && !photo && file.size > 50 * 1024 * 1024) { show(t.e_video, true); return; }
-  if (!about) about = t.in_video;
-  btn.disabled = true; show(file ? t.uploading + '0%' : t.sending);
-  function json(r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); }
-  // A video goes up first, in pieces; the order is created once the whole file has arrived.
-  function upload() {
-    if (!file) return Promise.resolve(null);
-    return fetch('/uploads', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ size: file.size, filename: file.name || 'video.mp4' }) }).then(json).then(function (r) {
-        if (!r.ok) throw new Error(r.status === 429 ? 'busy' : r.status === 415 ? 'type' : r.status === 422 ? 'big' : 'upload');
-        var u = r.d, n = 0;
-        function next() {
-          if (n >= u.chunks) return { id: u.id, token: u.token };
-          var piece = file.slice(n * u.chunk_size, Math.min((n + 1) * u.chunk_size, file.size)), tries = 0;
-          function put() {
-            return fetch('/uploads/' + u.id + '/chunks/' + n, { method: 'PUT', body: piece,
-              headers: { 'content-type': 'application/octet-stream', 'x-upload-token': u.token } }).then(function (c) {
-                if (!c.ok) throw new Error('upload');
-              }).catch(function (e) { if (++tries < 3) return put(); throw e; });
-          }
-          return put().then(function () { n++; show(t.uploading + Math.round(100 * n / u.chunks) + '%'); return next(); });
-        }
-        return next();
-      });
-  }
-  (photo ? preparePhoto(file) : Promise.resolve(file)).then(function (ready) {
-    file = ready;
-    if (photo && file.size > 10 * 1024 * 1024) throw new Error('big');
-    return upload();
-  }).then(function (video) {
-    if (file) show(t.sending);
-    return fetch('/orders', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ client_name: name, client_email: email, language: lang, channel: 'site',
-        request_text: '[' + f.type.value + '] ' + about, video: video, currency: f.currency.value }) }).then(json);
-  }).then(function (r) {
-      if (r.ok) { f.reset(); showVideoName(); show(file ? t.ok_video : t.ok, false, r.d.portal_url); }
-      else { if (picked) uploadNote('order-' + r.status, picked, ''); show(r.status === 429 ? t.e_busy : r.status === 422 ? t.e_fields : t.e_fail, true); }
-    })
-    .catch(function (e) { var m = e && e.message; if (picked) uploadNote('failed', picked, m || e);
-      show(m === 'busy' ? t.e_busy : m === 'type' ? t.e_type : m === 'big' ? t.e_video : m === 'upload' ? t.e_upload : t.e_fail, true); })
-    .finally(function () { btn.disabled = false; });
-});
-</script>
-</body>
-</html>
